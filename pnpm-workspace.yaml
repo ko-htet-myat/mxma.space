@@ -1,0 +1,33 @@
+allowBuilds:
+  esbuild: true
+  lightningcss: true
+packages:
+  - .
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@1.5.0
+  vite-plus: 1.5.0
+overrides:
+  vite@*: "catalog:"
+peerDependencyRules:
+  allowAny:
+    - vite
+  allowedVersions:
+    vite: "*"
+minimumReleaseAgeExclude:
+  - "@tanstack/react-start-rsc@0.1.69"
+  - "@tanstack/react-start@1.170.0"
+  - "@tanstack/router-generator@1.169.0"
+  - "@tanstack/router-plugin@1.170.0"
+  - "@tanstack/start-plugin-core@1.173.0"
+permissions:
+  "@tanstack/devtools-vite":
+    skills: true
+  "@tanstack/react-router":
+    skills: [migrate-from-react-router, react-router, router-query]
+  "@tanstack/react-start":
+    skills: [react-start]
+  workerd:
+    build: true
+skills:
+  dirs:
+    - .agents/skills

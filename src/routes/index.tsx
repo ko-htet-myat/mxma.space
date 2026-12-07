@@ -26,13 +26,19 @@ export const Route = createFileRoute("/")({
         content:
           "Frontend developer in Yangon, Myanmar building clear, fast interfaces for complex web products.",
       },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:image", content: "https://mxma.space/og.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Htet Myat Aung frontend developer portfolio" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Htet Myat Aung | Frontend Developer" },
       {
         name: "twitter:description",
         content:
           "Frontend developer in Yangon, Myanmar building clear, fast interfaces for complex web products.",
       },
+      { name: "twitter:image", content: "https://mxma.space/x.png" },
+      { name: "twitter:image:alt", content: "Frontend Developer at mxma.space" },
     ],
     links: [{ rel: "canonical", href: "https://mxma.space/" }],
     scripts: [

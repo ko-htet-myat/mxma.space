@@ -9,6 +9,50 @@ import WorkSection from "#/components/sections/work-section";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Htet Myat Aung | Frontend Developer in Yangon" },
+      {
+        name: "description",
+        content:
+          "Htet Myat Aung is a frontend developer in Yangon, Myanmar. Explore React interfaces, dashboards, and web products designed for clarity and speed.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://mxma.space/" },
+      { property: "og:title", content: "Htet Myat Aung | Frontend Developer" },
+      {
+        property: "og:description",
+        content:
+          "Frontend developer in Yangon, Myanmar building clear, fast interfaces for complex web products.",
+      },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Htet Myat Aung | Frontend Developer" },
+      {
+        name: "twitter:description",
+        content:
+          "Frontend developer in Yangon, Myanmar building clear, fast interfaces for complex web products.",
+      },
+    ],
+    links: [{ rel: "canonical", href: "https://mxma.space/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Htet Myat Aung",
+          url: "https://mxma.space/",
+          jobTitle: "Frontend Developer",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Yangon",
+            addressCountry: "MM",
+          },
+          sameAs: ["https://github.com/ko-htet-myat", "https://linkedin.com/in/htet-myat-aung-hma"],
+        }),
+      },
+    ],
+  }),
   component: Home,
 });
 

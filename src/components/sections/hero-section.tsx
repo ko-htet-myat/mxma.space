@@ -15,17 +15,17 @@ export default function HeroSection() {
           <div className="space-y-5 text-center">
             <p className=" target w-fit mx-auto"> 👋 Hi, I'm Htet Myat Aung</p>
             <div className=" left-0 w-full absolute border-b border-black/10"></div>
-            <h2 className=" uppercase text-5xl md:text-4xl lg:text-5xl  xl:text-7xl font-extrabold pt-5">
+            <h1 className=" uppercase text-5xl md:text-4xl lg:text-5xl  xl:text-7xl font-extrabold pt-5">
               <SparklesText className="target" data-cursor-hover>
                 Frontend
               </SparklesText>{" "}
               <MagneticText className=" text-black/60 text-start" cursorText="Engineer">
                 Developer
               </MagneticText>
-            </h2>
-            <h2 className=" text-black/60 md:hidden uppercase text-5xl md:text-4xl lg:text-5xl xl:text-7xl text-center font-extrabold">
+            </h1>
+            <p className=" text-black/60 md:hidden uppercase text-5xl md:text-4xl lg:text-5xl xl:text-7xl text-center font-extrabold">
               Developer
-            </h2>
+            </p>
             <div className=" left-0 w-full absolute border-b border-black/10"></div>
             <div className=" pt-5">
               {/* <Button

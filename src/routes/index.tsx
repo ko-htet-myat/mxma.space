@@ -17,6 +17,7 @@ export const Route = createFileRoute("/")({
         content:
           "Htet Myat Aung is a frontend developer in Yangon, Myanmar. Explore React interfaces, dashboards, and web products designed for clarity and speed.",
       },
+      { name: "author", content: "Htet Myat Aung" },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://mxma.space/" },
       { property: "og:title", content: "Htet Myat Aung | Frontend Developer" },
@@ -39,16 +40,33 @@ export const Route = createFileRoute("/")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Person",
-          name: "Htet Myat Aung",
-          url: "https://mxma.space/",
-          jobTitle: "Frontend Developer",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Yangon",
-            addressCountry: "MM",
-          },
-          sameAs: ["https://github.com/ko-htet-myat", "https://linkedin.com/in/htet-myat-aung-hma"],
+          "@graph": [
+            {
+              "@type": "Person",
+              "@id": "https://mxma.space/#person",
+              name: "Htet Myat Aung",
+              url: "https://mxma.space/",
+              jobTitle: "Frontend Developer",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Yangon",
+                addressCountry: "MM",
+              },
+              sameAs: [
+                "https://github.com/ko-htet-myat",
+                "https://linkedin.com/in/htet-myat-aung-hma",
+              ],
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://mxma.space/#website",
+              name: "Htet Myat Aung | Frontend Developer",
+              url: "https://mxma.space/",
+              description:
+                "Portfolio of Htet Myat Aung, a frontend developer based in Yangon, Myanmar.",
+              publisher: { "@id": "https://mxma.space/#person" },
+            },
+          ],
         }),
       },
     ],

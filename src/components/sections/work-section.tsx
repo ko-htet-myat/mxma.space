@@ -12,6 +12,7 @@ export default function WorkSection() {
           <SplitText
             data-cursor-hover
             text="Selected Works"
+            tag="h2"
             className="w-fit uppercase text-xl sm:text-2xl md:text-3xl font-extrabold"
             effect="rise"
             splitType="chars"

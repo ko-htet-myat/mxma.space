@@ -38,6 +38,7 @@ export default function WorkExperience() {
           <SplitText
             data-cursor-hover
             text="Work Experience"
+            tag="h2"
             className=" w-fit uppercase text-xl sm:text-2xl md:text-3xl font-extrabold"
             effect="rise"
             splitType="chars"

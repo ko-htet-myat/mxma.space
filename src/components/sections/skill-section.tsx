@@ -1,8 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useAnimationFrame, useMotionValue, useTransform, wrap } from "motion/react";
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useTransform,
+  wrap,
+} from "motion/react";
 import { GatewayOverhead } from "../ui/gateway-svg-illustration";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { CodeXmlIcon, GithubIcon, VisualStudioCodeIcon } from "@hugeicons/core-free-icons";
+import {
+  CodeXmlIcon,
+  GithubIcon,
+  VisualStudioCodeIcon,
+} from "@hugeicons/core-free-icons";
+import SplitText from "#/components/SplitText";
 
 interface RowProps {
   items: string[];
@@ -113,17 +124,34 @@ export default function SkillSection() {
 
   return (
     <div className="w-full overflow-hidden text-black/70 dark:text-white">
-      <div className="container py-10 lg:py-14 2xl:py-20 border-x border-black/10">
-        <h3
+      <div className="container flex justify-center py-10 lg:py-14 2xl:py-20 border-x border-black/10">
+        <SplitText
           data-cursor-hover
-          className=" text-center lg:mx-auto lg:w-fit uppercase text-xl sm:text-2xl md:text-3xl font-extrabold text-black/90"
-        >
-          Here are some of the technologies I work with.
-        </h3>
+          text=" Here are some of the technologies I work with."
+          tag="h3"
+          className="uppercase text-xl sm:text-2xl md:text-3xl font-extrabold text-black/90"
+          effect="rise"
+          splitType="chars"
+          delay={30}
+          duration={1.25}
+          staggerFrom="start"
+          trigger="view"
+          hoverEffect="lift"
+          loop={false}
+          loopDelay={1.5}
+          mask={false}
+          threshold={0.1}
+          rootMargin="-100px"
+        />
       </div>
       <div className=" left-0 w-full absolute border-b border-black/10"></div>
       {rows.map((row, index) => (
-        <MarqueeRow key={index} items={row.items} direction={row.direction} speed={row.speed} />
+        <MarqueeRow
+          key={index}
+          items={row.items}
+          direction={row.direction}
+          speed={row.speed}
+        />
       ))}
       <div className=" left-0 w-full absolute border-b border-black/10"></div>
       <GatewayOverhead
@@ -146,7 +174,11 @@ export default function SkillSection() {
         }
         rightIcon={
           <g transform="translate(209 25)">
-            <HugeiconsIcon icon={VisualStudioCodeIcon} size={14} color="#171717" />
+            <HugeiconsIcon
+              icon={VisualStudioCodeIcon}
+              size={14}
+              color="#171717"
+            />
           </g>
         }
         width={300}

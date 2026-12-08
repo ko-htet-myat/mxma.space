@@ -6,26 +6,24 @@ import Img3 from "#/assets/p-3.jpg";
 export const WORK_DATA = [
   {
     title: "E-commerce Platform for Local Artisans",
-    content:
-      "This article uses that deliberately broken contract to connect Chrome's WebMCP panel, the Chrome DevTools MCP server, and a small TypeScript validation test. The goal is to locate the broken boundary before changing prompts or adding retries.",
+    content: "An e-commerce experience for discovering local artisans and the work they create.",
     img: Img0,
   },
   {
     title: "Core Insurance Management System",
-    content:
-      "This article uses that deliberately broken contract to connect Chrome's WebMCP panel, the Chrome DevTools MCP server, and a small TypeScript validation test. The goal is to locate the broken boundary before changing prompts or adding retries.",
+    content: "An interface for managing the moving parts of an insurance workflow in one place.",
     img: Img1,
   },
   {
     title: "Local Clinic CMS Website",
     content:
-      "This article uses that deliberately broken contract to connect Chrome's WebMCP panel, the Chrome DevTools MCP server, and a small TypeScript validation test. The goal is to locate the broken boundary before changing prompts or adding retries.",
+      "A content managed website for a local clinic, designed to make essential information easy to find.",
     img: Img2,
   },
   {
     title: "Banking Portfolio Website",
     content:
-      "This article uses that deliberately broken contract to connect Chrome's WebMCP panel, the Chrome DevTools MCP server, and a small TypeScript validation test. The goal is to locate the broken boundary before changing prompts or adding retries.",
+      "A portfolio website presenting banking products and information with a clear visual structure.",
     img: Img3,
   },
 ];

@@ -160,6 +160,14 @@ footer[id] {
   }
 }
 
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
 @utility container {
   margin-inline: auto;
   width: 100%;

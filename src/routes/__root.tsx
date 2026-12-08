@@ -11,6 +11,7 @@ import { SmoothScroll } from "#/components/animations/smooth-scroll";
 import Footer from "#/components/layouts/footer";
 import Loading from "#/pages/loading";
 import { ScrollToTop } from "#/components/animations/scroll-to-top";
+import { InitialLoading } from "#/components/animations/initial-loading";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -50,6 +51,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body>
         <CustomCursor />
         <SmoothScroll>
+          <InitialLoading />
           <Header />
           {children}
           <Footer />

@@ -10,7 +10,8 @@ export function FillText() {
         ease: "easeInOut",
       }}
       style={{
-        backgroundImage: "linear-gradient(to right, #f54900 50%, #b3b3b3 50%)",
+        backgroundImage:
+          "linear-gradient(to right, #000000E6 50%, #b3b3b3 50%)",
         backgroundSize: "200% 100%",
         backgroundClip: "text",
         WebkitBackgroundClip: "text",

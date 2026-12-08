@@ -1,6 +1,7 @@
 import { WORK_DATA } from "#/data/works";
 import SplitText from "#/components/SplitText";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { Link } from "@tanstack/react-router";
 
 export default function WorkSection() {
   return (
@@ -30,9 +31,11 @@ export default function WorkSection() {
         </div>
         <div className=" left-0 w-full absolute border-b border-black/10"></div>
         <div className=" grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 lg:gap-7">
-          {WORK_DATA.map((data, _id) => (
-            <div
-              key={_id}
+          {WORK_DATA.map((data) => (
+            <Link
+              key={data.slug}
+              to="/projects/$proId"
+              params={{ proId: data.slug }}
               className=" py-7 border-x border-b lg:border-b-0 border-black/10"
             >
               <Card
@@ -65,8 +68,19 @@ export default function WorkSection() {
                 </Button>
               </CardFooter> */}
               </Card>
-            </div>
+            </Link>
           ))}
+        </div>
+        <div className="flex justify-end border-t border-black/10 py-8">
+          <Link
+            to="/projects"
+            className="group inline-flex items-center gap-5 border border-black/20 px-6 py-3 text-sm uppercase tracking-widest transition-colors"
+          >
+            View all projects{" "}
+            <span className="transition-transform group-hover:translate-x-1">
+              ↗
+            </span>
+          </Link>
         </div>
         <div className=" left-0 w-full absolute border-b border-black/10"></div>
       </div>

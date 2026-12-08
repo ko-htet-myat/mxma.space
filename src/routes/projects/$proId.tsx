@@ -50,7 +50,7 @@ function ProjectDetailPage() {
             </span>
             <span>{project.category}</span>
           </div>
-          <h1 className=" text-2xl sm:text-4xl font-extrabold uppercase leading-[1.02] tracking-tight">
+          <h1 className=" text-2xl sm:text-4xl font-bold uppercase leading-snug tracking-wide">
             {project.title}
             <span className="text-black/25">.</span>
           </h1>

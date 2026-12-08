@@ -18,7 +18,18 @@ export const Route = createFileRoute("/projects/")({
 function ProjectsPage() {
   return (
     <main className="bg-gray-50 text-black/90">
-      <div className="container border-x border-black/10 py-10">
+      <div className="container border-x border-black/10 pb-10">
+        <nav
+          aria-label="Breadcrumb"
+          className=" py-6 text-xs uppercase tracking-[0.2em] text-black/50"
+        >
+          <Link to="/" className="hover:text-black">
+            Home
+          </Link>
+          <span className="mx-2">/</span>
+
+          <span className="text-black/80">Projects</span>
+        </nav>
         <div className=" left-0 w-full absolute border-b border-black/10"></div>
         <header className="grid gap-6 py-10 md:grid-cols-[2fr_1fr] md:items-end">
           <h1 className="text-4xl font-extrabold uppercase leading-[0.9] tracking-tight sm:text-5xl lg:text-6xl">

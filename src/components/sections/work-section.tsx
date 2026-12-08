@@ -31,7 +31,7 @@ export default function WorkSection() {
         </div>
         <div className=" left-0 w-full absolute border-b border-black/10"></div>
         <div className=" grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 lg:gap-7">
-          {WORK_DATA.map((data) => (
+          {WORK_DATA.slice(0, 4).map((data) => (
             <Link
               key={data.slug}
               to="/projects/$proId"

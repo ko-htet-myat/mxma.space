@@ -21,6 +21,7 @@ export const Route = createFileRoute("/projects/$proId")({
 
 function ProjectDetailPage() {
   const project = Route.useLoaderData();
+  const { cover } = project;
   const index = WORK_DATA.findIndex((item) => item.slug === project.slug);
   const next = WORK_DATA[(index + 1) % WORK_DATA.length];
 
@@ -65,16 +66,18 @@ function ProjectDetailPage() {
         <div className=" left-0 w-full absolute border-b border-black/10"></div>
         <div className=" py-8 md:py-12">
           <img
-            src={project.img}
+            src={cover.medium}
+            srcSet={`${cover.thumbnail} 384w, ${cover.medium} 768w, ${cover.full} ${cover.width}w`}
+            sizes="(min-width: 704px) 672px, calc(100vw - 2rem)"
+            width={cover.width}
+            height={cover.height}
             alt={`${project.title} interface preview`}
-            className="w-full bg-neutral-200 object-cover grayscale max-w-2xl mx-auto"
+            className="mx-auto h-auto w-full max-w-2xl bg-neutral-200 object-cover grayscale"
           />
         </div>
         <div className=" left-0 w-full absolute border-b border-black/10"></div>
         <div className=" py-12">
-          <p className=" text-2xl font-light leading-snug md:text-4xl">
-            {project.content}
-          </p>
+          <p className=" text-2xl font-light leading-snug md:text-4xl">{project.content}</p>
         </div>
         <div className=" left-0 w-full absolute border-b border-black/10"></div>
         <div className="grid gap-6 py-10 sm:grid-cols-2 md:py-14">
@@ -83,9 +86,7 @@ function ProjectDetailPage() {
             className="group flex items-center justify-between border border-black/10 p-6 text-sm uppercase tracking-widest transition-colors "
           >
             <span>← All projects</span>
-            <span className="transition-transform group-hover:-translate-x-1">
-              ↗
-            </span>
+            <span className="transition-transform group-hover:-translate-x-1">↗</span>
           </Link>
           <Link
             to="/projects/$proId"
@@ -93,9 +94,7 @@ function ProjectDetailPage() {
             className="group flex items-center justify-between border border-black/10 p-6 text-sm uppercase tracking-widest transition-colors "
           >
             <span>Next / Project</span>
-            <span className="transition-transform group-hover:translate-x-1">
-              →
-            </span>
+            <span className="transition-transform group-hover:translate-x-1">→</span>
           </Link>
         </div>
       </article>

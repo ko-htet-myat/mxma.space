@@ -4,7 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import Img from "#/assets/service.jpg";
+import Img from "#/assets/service.webp";
 import SplitText from "#/components/SplitText";
 
 const items = [
@@ -90,7 +90,15 @@ export default function ServiceSection() {
           </Accordion>
           <div className=" lg:size-100 pt-5 border-x border-white/10">
             <div className=" lg:hidden left-0 w-full absolute border-b border-white/10"></div>
-            <img src={Img} alt="services" className=" grayscale mb-5" />
+            <img
+              src={Img}
+              alt="services"
+              width={1200}
+              height={1128}
+              loading="lazy"
+              decoding="async"
+              className="mb-5 h-auto grayscale"
+            />
             <div className=" w-full border-b border-white/10"></div>
             <div className=" py-5">
               <p className=" text-6xl font-extrabold text-center text-white/50">O1</p>

@@ -1,19 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  motion,
-  useAnimationFrame,
-  useMotionValue,
-  useTransform,
-  wrap,
-} from "motion/react";
+import { motion, useAnimationFrame, useMotionValue, useTransform, wrap } from "motion/react";
 import { GatewayOverhead } from "../ui/gateway-svg-illustration";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  CodeXmlIcon,
-  GithubIcon,
-  VisualStudioCodeIcon,
-} from "@hugeicons/core-free-icons";
+import { CodeXmlIcon, GithubIcon, VisualStudioCodeIcon } from "@hugeicons/core-free-icons";
 import SplitText from "#/components/SplitText";
+import { reducedMotionQuery, useMediaQuery } from "#/lib/use-media-query";
 
 interface RowProps {
   items: string[];
@@ -54,7 +45,8 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: RowProps) {
 
   return (
     <div
-      className="flex overflow-hidden whitespace-nowrap select-none py-7"
+      aria-hidden="true"
+      className="flex overflow-hidden whitespace-nowrap select-none py-7 motion-reduce:hidden"
       onMouseEnter={() => setIsRowHovered(true)}
       onMouseLeave={() => setIsRowHovered(false)}
     >
@@ -65,10 +57,10 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: RowProps) {
             key={copyIndex}
             ref={copyIndex === 0 ? sequenceRef : undefined}
           >
-            {items.map((text, idx) => (
+            {items.map((text) => (
               <div
                 data-cursor-hover
-                key={`${copyIndex}-${idx}`}
+                key={text}
                 className="group relative inline-block cursor-pointer text-5xl md:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight"
               >
                 <span className="lg:hidden text-black/60">{text}</span>
@@ -83,10 +75,7 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: RowProps) {
                 </span>
 
                 {/* Hover Filled Overlay (wipes from left to right) */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 overflow-hidden w-0 group-hover:w-full transition-all duration-500 ease-out text-current"
-                >
+                <span className="absolute inset-0 overflow-hidden w-0 group-hover:w-full transition-all duration-500 ease-out text-current">
                   {text}
                 </span>
               </div>
@@ -98,29 +87,25 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: RowProps) {
   );
 }
 
+const skills = [
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "Next JS",
+  "Tanstack",
+  "Redux",
+  "Zustand",
+  "Node JS",
+  "Express",
+  "PostgreSQL",
+  "Bootstrap",
+  "Tailwind CSS",
+  "Shadcn UI",
+  "Figma",
+];
+
 export default function SkillSection() {
-  const rows = [
-    {
-      items: [
-        "JavaScript",
-        "TypeScript",
-        "React",
-        "Next JS",
-        "Tanstack",
-        "Redux",
-        "Zustand",
-        "Node JS",
-        "Express",
-        "PostgreSQL",
-        "Bootstrap",
-        "Tailwind CSS",
-        "Shadcn UI",
-        "Figma",
-      ],
-      direction: "left" as const,
-      speed: 90,
-    },
-  ];
+  const reduceMotion = useMediaQuery(reducedMotionQuery);
 
   return (
     <div className="w-full overflow-hidden text-black/70 dark:text-white">
@@ -145,14 +130,17 @@ export default function SkillSection() {
         />
       </div>
       <div className=" left-0 w-full absolute border-b border-black/10"></div>
-      {rows.map((row, index) => (
-        <MarqueeRow
-          key={index}
-          items={row.items}
-          direction={row.direction}
-          speed={row.speed}
-        />
-      ))}
+      <ul
+        role="list"
+        className="sr-only motion-reduce:not-sr-only motion-reduce:container motion-reduce:flex motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-x-8 motion-reduce:gap-y-3 motion-reduce:py-7"
+      >
+        {skills.map((skill) => (
+          <li key={skill} className="text-xl font-extrabold uppercase sm:text-2xl">
+            {skill}
+          </li>
+        ))}
+      </ul>
+      {!reduceMotion && <MarqueeRow items={skills} speed={90} />}
       <div className=" left-0 w-full absolute border-b border-black/10"></div>
       <GatewayOverhead
         showBackgroundGrid
@@ -174,11 +162,7 @@ export default function SkillSection() {
         }
         rightIcon={
           <g transform="translate(209 25)">
-            <HugeiconsIcon
-              icon={VisualStudioCodeIcon}
-              size={14}
-              color="#171717"
-            />
+            <HugeiconsIcon icon={VisualStudioCodeIcon} size={14} color="#171717" />
           </g>
         }
         width={300}

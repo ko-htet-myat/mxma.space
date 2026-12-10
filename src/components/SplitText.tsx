@@ -126,7 +126,7 @@ const SplitText = ({
   useEffect(() => {
     if (fontsLoaded) return undefined;
     let active = true;
-    document.fonts.ready.then(() => {
+    void document.fonts.ready.then(() => {
       if (active) setFontsLoaded(true);
     });
     return () => {

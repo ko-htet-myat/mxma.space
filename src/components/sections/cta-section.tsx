@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { motion } from "motion/react";
+import { SectionLink } from "#/components/layouts/section-link";
 
 export default function CTASection() {
   return (
@@ -20,8 +21,8 @@ export default function CTASection() {
             <div className=" left-0 w-full absolute border-b border-white/10"></div>
             <div className="flex flex-col xl:flex-row items-center justify-between mt-8 xl:-mt-8 relative z-10 border border-white/10">
               <div className="flex flex-col sm:flex-row items-center gap-8 md:gap-12 md:pl-12 lg:pl-24 mb-8 xl:mb-0 w-full xl:w-auto justify-center xl:justify-start">
-                <motion.a
-                  href="#contact"
+                <SectionLink
+                  section="contact"
                   className=" group w-32 h-32 md:w-36 md:h-36 rounded-full bg-white/10 text-white/90 font-bold flex flex-col items-center justify-center shrink-0"
                 >
                   <span className="text-lg md:text-xl tracking-tight">Hire Me</span>
@@ -29,7 +30,7 @@ export default function CTASection() {
                     icon={ArrowUpRight}
                     className="w-6 h-6 mt-1 group-hover:rotate-45 transition-all duration-300"
                   />
-                </motion.a>
+                </SectionLink>
 
                 <p className="max-w-88 text-sm lg:text-base text-white/60 uppercase tracking-widest leading-loose text-center sm:text-left">
                   WHETHER YOU NEED INTUITIVE UI/UX DESIGN, ROBUST DEVELOPMENT, OR A SEAMLESS BLEND

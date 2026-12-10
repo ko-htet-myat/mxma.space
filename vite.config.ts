@@ -11,7 +11,9 @@ const config = defineConfig({
   staged: {
     "*": "vp check --fix",
   },
-  fmt: {},
+  fmt: {
+    ignorePatterns: ["src/routeTree.gen.ts", "worker-configuration.d.ts"],
+  },
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
@@ -19,14 +21,15 @@ const config = defineConfig({
   },
   resolve: { tsconfigPaths: true },
   plugins: lazyPlugins(() => [
-    cloudflare({
-      viteEnvironment: {
-        name: "ssr",
-      },
-    }),
-    devtools(),
+    !process.env.VITEST &&
+      cloudflare({
+        viteEnvironment: {
+          name: "ssr",
+        },
+      }),
+    !process.env.VITEST && devtools(),
     tailwindcss(),
-    tanstackStart(),
+    !process.env.VITEST && tanstackStart(),
     viteReact(),
   ]),
 });

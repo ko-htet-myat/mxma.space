@@ -3,15 +3,15 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { Cancel01Icon, Menu11Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useSectionNavigation } from "@/lib/use-section-navigation";
+import { SectionLink } from "./section-link";
 
 const navLinks = [
-  { name: "Home", href: "/#home" },
-  { name: "Projects", href: "/#projects" },
-  { name: "Services", href: "/#services" },
-  { name: "About", href: "/#about" },
-  { name: "Process", href: "/#process" },
-  { name: "Contact", href: "/#contact" },
+  { name: "Home", section: "home" },
+  { name: "Projects", section: "projects" },
+  { name: "Services", section: "services" },
+  { name: "About", section: "about" },
+  { name: "Process", section: "process" },
+  { name: "Contact", section: "contact" },
 ];
 
 const socialLinks = [
@@ -22,7 +22,6 @@ const socialLinks = [
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
-  const navigateToSection = useSectionNavigation();
 
   return (
     <div className="lg:hidden">
@@ -61,9 +60,9 @@ export default function MobileMenu() {
                     className="mobile-menu-item border-b border-black/15"
                     style={{ animationDelay: `${index * 45}ms` }}
                   >
-                    <a
-                      href={link.href}
-                      onClick={(event) => navigateToSection(event, link.href, () => setOpen(false))}
+                    <SectionLink
+                      section={link.section}
+                      onNavigate={() => setOpen(false)}
                       className="group flex min-h-16 items-center gap-5 py-2 text-2xl uppercase leading-none tracking-tight transition-colors hover:text-black/55 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black/70"
                     >
                       <span className="w-5 self-center text-xs font-medium tracking-normal text-black/40">
@@ -76,7 +75,7 @@ export default function MobileMenu() {
                       >
                         ↗
                       </span>
-                    </a>
+                    </SectionLink>
                   </li>
                 ))}
               </ul>

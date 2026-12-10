@@ -47,8 +47,8 @@ function ProjectsPage() {
         </div>
         <div className="left-0 w-full absolute border-b border-black/10" />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7 my-5">
-          {WORK_DATA.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {WORK_DATA.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} priority={index === 0} />
           ))}
         </div>
         <div className="left-0 w-full absolute border-b border-black/10" />

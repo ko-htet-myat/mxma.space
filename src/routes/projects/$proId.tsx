@@ -69,6 +69,7 @@ function ProjectDetailPage() {
             src={cover.medium}
             srcSet={`${cover.thumbnail} 384w, ${cover.medium} 768w, ${cover.full} ${cover.width}w`}
             sizes="(min-width: 704px) 672px, calc(100vw - 2rem)"
+            fetchPriority="high"
             width={cover.width}
             height={cover.height}
             alt={`${project.title} interface preview`}

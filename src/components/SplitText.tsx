@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText as GSAPSplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import { useInView } from "motion/react";
 
 export type SplitTextEffect = "rise" | "fade" | "blur" | "flip" | "pop" | "skew" | "wave";
 
@@ -115,8 +116,9 @@ const SplitText = ({
   const completedTextRef = useRef<string | null>(null);
   const onCompleteRef = useRef(onLetterAnimationComplete);
   const liveRef = useRef({ trigger, hoverEffect, accentColor });
+  const nearViewport = useInView(ref, { once: true, margin: "0px 0px 32px 0px" });
+  const shouldPrepare = trigger === "load" || nearViewport;
   const [fontsLoaded, setFontsLoaded] = useState(fontsAreLoaded);
-  const [ready, setReady] = useState(false);
 
   useIsoLayoutEffect(() => {
     onCompleteRef.current = onLetterAnimationComplete;
@@ -124,7 +126,7 @@ const SplitText = ({
   });
 
   useEffect(() => {
-    if (fontsLoaded) return undefined;
+    if (!shouldPrepare || fontsLoaded) return undefined;
     let active = true;
     void document.fonts.ready.then(() => {
       if (active) setFontsLoaded(true);
@@ -132,14 +134,12 @@ const SplitText = ({
     return () => {
       active = false;
     };
-  }, [fontsLoaded]);
+  }, [fontsLoaded, shouldPrepare]);
 
   useGSAP(
     () => {
-      gsap.registerPlugin(ScrollTrigger, GSAPSplitText, useGSAP);
       const el = ref.current;
-      if (!el || !text || !fontsLoaded) return;
-      el.getBoundingClientRect();
+      if (!shouldPrepare || !el || !text || !fontsLoaded) return;
       if (!fontsAreLoaded()) {
         setFontsLoaded(false);
         return;
@@ -152,10 +152,11 @@ const SplitText = ({
       };
 
       if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-        setReady(true);
         finish();
         return;
       }
+
+      gsap.registerPlugin(ScrollTrigger, GSAPSplitText, useGSAP);
 
       const startPct = (1 - threshold) * 100;
       const marginMatch = /^(-?\d+(?:\.\d+)?)(px|em|rem|%)?$/.exec(rootMargin);
@@ -405,7 +406,6 @@ const SplitText = ({
           return intro;
         },
       });
-      setReady(true);
       if (revealed) queue();
 
       el.addEventListener("pointerenter", onEnter);
@@ -448,6 +448,7 @@ const SplitText = ({
         loop,
         loopDelay,
         fontsLoaded,
+        shouldPrepare,
       ],
       scope: ref,
       revertOnUpdate: true,
@@ -468,7 +469,6 @@ const SplitText = ({
         textAlign,
         wordWrap: "break-word",
         color,
-        visibility: ready ? undefined : "hidden",
       }}
     >
       {text}

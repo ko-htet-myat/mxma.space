@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useAnimationFrame, useMotionValue, useTransform, wrap } from "motion/react";
+import {
+  cancelFrame,
+  frame,
+  motion,
+  useInView,
+  useMotionValue,
+  useTransform,
+  wrap,
+} from "motion/react";
 import { GatewayOverhead } from "../ui/gateway-svg-illustration";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { CodeXmlIcon, GithubIcon, VisualStudioCodeIcon } from "@hugeicons/core-free-icons";
@@ -15,7 +23,9 @@ interface RowProps {
 function MarqueeRow({ items, direction = "left", speed = 40 }: RowProps) {
   const [isRowHovered, setIsRowHovered] = useState(false);
   const [sequenceWidth, setSequenceWidth] = useState(0);
+  const rowRef = useRef<HTMLDivElement>(null);
   const sequenceRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(rowRef);
   const baseX = useMotionValue(0);
 
   const x = useTransform(baseX, (v) =>
@@ -37,14 +47,20 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: RowProps) {
     return () => observer.disconnect();
   }, [items]);
 
-  useAnimationFrame((_, delta) => {
-    if (isRowHovered) return;
-    const moveBy = (direction === "left" ? -1 : 1) * speed * (delta / 1000);
-    baseX.set(baseX.get() + moveBy);
-  });
+  useEffect(() => {
+    if (!inView || isRowHovered) return;
+
+    const velocity = (direction === "left" ? -1 : 1) * speed;
+    const advance = ({ delta }: { delta: number }) => {
+      baseX.set(baseX.get() + velocity * (delta / 1000));
+    };
+    frame.update(advance, true);
+    return () => cancelFrame(advance);
+  }, [baseX, direction, inView, isRowHovered, speed]);
 
   return (
     <div
+      ref={rowRef}
       aria-hidden="true"
       className="flex overflow-hidden whitespace-nowrap select-none py-7 motion-reduce:hidden"
       onMouseEnter={() => setIsRowHovered(true)}

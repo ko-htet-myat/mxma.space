@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useInView } from "motion/react";
 
 export interface ElectricBorderProps {
   children?: ReactNode;
@@ -487,6 +488,7 @@ const ElectricBorder = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wakeRef = useRef<(() => void) | null>(null);
+  const nearViewport = useInView(containerRef, { once: true, margin: "0px 0px 32px 0px" });
   const [generation, setGeneration] = useState(0);
 
   const base = parseColor(color);
@@ -520,7 +522,7 @@ const ElectricBorder = ({
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
-    if (!container || !canvas) return;
+    if (!nearViewport || !container || !canvas) return;
 
     const gl = canvas.getContext("webgl2", {
       alpha: true,
@@ -840,7 +842,7 @@ const ElectricBorder = ({
         gl.deleteProgram(program.program);
       }
     };
-  }, [generation]);
+  }, [generation, nearViewport]);
 
   return (
     <div

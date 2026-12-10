@@ -48,10 +48,12 @@ type Settings = {
 
 const LINE_STYLES: CrosshairLineStyle[] = ["solid", "dashed", "dotted"];
 const EFFECTS: CrosshairTargetEffect[] = ["lock", "glitch", "none"];
-const FONT = "500 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+const FONT =
+  "500 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 const HIDDEN = "crosshair-cursor-hidden";
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, value));
 
 const toRgb = (ctx: CanvasRenderingContext2D, color: string): Ink => {
   ctx.fillStyle = "#000";
@@ -113,7 +115,8 @@ const Crosshair = ({
     const host = containerRef?.current ?? null;
     const scope = (host ?? window) as HTMLElement;
     const cursorOwner = host ?? document.documentElement;
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const reduce =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     const state = {
       x: 0,
       y: 0,
@@ -158,7 +161,12 @@ const Crosshair = ({
       return (Math.round(value * size.dpr) + (device % 2 ? 0.5 : 0)) / size.dpr;
     };
 
-    const tag = (text: string, x: number, y: number, align: "center" | "middle") => {
+    const tag = (
+      text: string,
+      x: number,
+      y: number,
+      align: "center" | "middle",
+    ) => {
       ctx.font = FONT;
       const width = ctx.measureText(text).width + 10;
       const height = 16;
@@ -191,7 +199,11 @@ const Crosshair = ({
         const gradient = horizontal
           ? ctx.createLinearGradient(0, 0, size.w, 0)
           : ctx.createLinearGradient(0, 0, 0, size.h);
-        const at = clamp(horizontal ? state.x / size.w : state.y / size.h, 0.001, 0.999);
+        const at = clamp(
+          horizontal ? state.x / size.w : state.y / size.h,
+          0.001,
+          0.999,
+        );
         gradient.addColorStop(0, rgba(1 - s.fade));
         gradient.addColorStop(at, rgba(1));
         gradient.addColorStop(1, rgba(1 - s.fade));
@@ -221,7 +233,13 @@ const Crosshair = ({
       ctx.stroke();
     };
 
-    const brackets = (x: number, y: number, w: number, h: number, alpha: number) => {
+    const brackets = (
+      x: number,
+      y: number,
+      w: number,
+      h: number,
+      alpha: number,
+    ) => {
       const arm = Math.min(14, w / 3, h / 3);
       ctx.strokeStyle = rgba(alpha);
       ctx.lineWidth = Math.max(1.5, settingsRef.current.thickness);
@@ -248,11 +266,14 @@ const Crosshair = ({
       ctx.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);
       ctx.clearRect(0, 0, size.w, size.h);
       if (state.presence > 0.001) {
-        ctx.globalAlpha = state.presence * s.opacity * (1 - 0.6 * state.lock.alpha);
+        ctx.globalAlpha =
+          state.presence * s.opacity * (1 - 0.6 * state.lock.alpha);
         ctx.lineWidth = s.thickness;
         ctx.lineCap = s.lineStyle === "dotted" ? "round" : "butt";
-        if (s.lineStyle === "dashed") ctx.setLineDash([s.thickness * 6, s.thickness * 5]);
-        else if (s.lineStyle === "dotted") ctx.setLineDash([0, s.thickness * 4]);
+        if (s.lineStyle === "dashed")
+          ctx.setLineDash([s.thickness * 6, s.thickness * 5]);
+        else if (s.lineStyle === "dotted")
+          ctx.setLineDash([0, s.thickness * 4]);
         else ctx.setLineDash([]);
         const x = crisp(state.x, s.thickness);
         const y = crisp(state.y, s.thickness);
@@ -263,7 +284,13 @@ const Crosshair = ({
         if (s.hideCursor) {
           ctx.fillStyle = rgba(1);
           ctx.beginPath();
-          ctx.arc(state.x, state.y, Math.max(1.5, s.thickness * 1.5), 0, Math.PI * 2);
+          ctx.arc(
+            state.x,
+            state.y,
+            Math.max(1.5, s.thickness * 1.5),
+            0,
+            Math.PI * 2,
+          );
           ctx.fill();
         }
         if (s.showCoordinates && state.lock.alpha < 0.999) {
@@ -323,15 +350,19 @@ const Crosshair = ({
       }
       const rect = relative();
       const follow =
-        reduce || s.smoothing === 0 ? 1 : 1 - Math.exp(-dt / (0.008 + s.smoothing * 0.16));
+        reduce || s.smoothing === 0
+          ? 1
+          : 1 - Math.exp(-dt / (0.008 + s.smoothing * 0.16));
       state.x += (state.tx - state.x) * follow;
       state.y += (state.ty - state.y) * follow;
       const wanted = state.inside ? 1 : 0;
       state.presence +=
-        (wanted - state.presence) * (reduce ? 1 : 1 - Math.exp(-dt / (wanted ? 0.12 : 0.25)));
+        (wanted - state.presence) *
+        (reduce ? 1 : 1 - Math.exp(-dt / (wanted ? 0.12 : 0.25)));
       if (Math.abs(wanted - state.presence) < 0.002) state.presence = wanted;
       const lock = state.lock;
-      const locked = s.targetEffect === "lock" && state.inside ? state.target : null;
+      const locked =
+        s.targetEffect === "lock" && state.inside ? state.target : null;
       let goal: Box;
       if (locked) {
         const box = locked.getBoundingClientRect();
@@ -350,7 +381,9 @@ const Crosshair = ({
       lock.w += (goal.w - lock.w) * snap;
       lock.h += (goal.h - lock.h) * snap;
       const shown = locked ? 1 : 0;
-      lock.alpha += (shown - lock.alpha) * (reduce ? 1 : 1 - Math.exp(-dt / (shown ? 0.08 : 0.14)));
+      lock.alpha +=
+        (shown - lock.alpha) *
+        (reduce ? 1 : 1 - Math.exp(-dt / (shown ? 0.08 : 0.14)));
       if (Math.abs(shown - lock.alpha) < 0.002) lock.alpha = shown;
       state.glitch = reduce ? 0 : Math.max(0, state.glitch - dt / 0.5);
       state.pulses = state.pulses.filter((pulse) => (pulse.age += dt) < 0.55);
@@ -361,7 +394,9 @@ const Crosshair = ({
         state.presence !== wanted ||
         lock.alpha !== shown ||
         (locked &&
-          Math.abs(goal.w - lock.w) + Math.abs(goal.x - lock.x) + Math.abs(goal.y - lock.y) >
+          Math.abs(goal.w - lock.w) +
+            Math.abs(goal.x - lock.x) +
+            Math.abs(goal.y - lock.y) >
             0.1) ||
         state.glitch > 0 ||
         state.pulses.length > 0;
@@ -385,7 +420,8 @@ const Crosshair = ({
 
     const pick = (element: EventTarget | null): Element | null => {
       const s = settingsRef.current;
-      if (s.targetEffect === "none" || !(element instanceof Element)) return null;
+      if (s.targetEffect === "none" || !(element instanceof Element))
+        return null;
       let found: Element | null = null;
       try {
         found = element.closest(s.targetSelector);
@@ -400,7 +436,8 @@ const Crosshair = ({
       const next = pick(element);
       if (next === state.target) return;
       state.target = next;
-      if (next && settingsRef.current.targetEffect === "glitch") state.glitch = 1;
+      if (next && settingsRef.current.targetEffect === "glitch")
+        state.glitch = 1;
     };
 
     const enter = () => {
@@ -462,7 +499,10 @@ const Crosshair = ({
     scope.addEventListener("pointerdown", onDown);
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onUp);
-    window.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    window.addEventListener("scroll", onScroll, {
+      capture: true,
+      passive: true,
+    });
     if (host) host.addEventListener("pointerleave", leave);
     else document.addEventListener("pointerout", onWindowOut);
     resize();
@@ -491,7 +531,7 @@ const Crosshair = ({
         aria-hidden="true"
         className={[
           containerRef ? "absolute" : "fixed",
-          "inset-0 h-full w-full pointer-events-none z-[10000]",
+          "inset-0 h-full w-full pointer-events-none z-10000",
           className,
         ]
           .filter(Boolean)

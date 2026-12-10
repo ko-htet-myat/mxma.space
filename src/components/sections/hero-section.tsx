@@ -6,6 +6,7 @@ import { SparklesText } from "../ui/sparkles-text";
 import Crosshair from "#/components/Crosshair";
 import { useRef } from "react";
 import Hat from "#/assets/cool/christmas-hat.png";
+import Bg from "#/assets/cool/cool-bg.jpg";
 
 export default function HeroSection() {
   const containerRef = useRef<HTMLElement | null>(null);
@@ -13,9 +14,9 @@ export default function HeroSection() {
     <section
       ref={containerRef}
       id="home"
-      className=" w-full bg-gray-50 relative"
+      className="relative isolate w-full bg-gray-50"
     >
-      <div className=" z-10 container min-h-[calc(100vh-80px)] text-black/90 flex flex-col border-x border-black/10">
+      <div className="relative z-10 container min-h-[calc(100vh-80px)] text-black/90 flex flex-col border-x border-black/10">
         <div className=" grow grid place-items-center ">
           <div className="space-y-5 text-center">
             <p className=" target w-fit mx-auto"> 👋 Hi, I'm Htet Myat Aung</p>
@@ -114,6 +115,12 @@ export default function HeroSection() {
         fade={0}
         clickPulse
         hideCursor={false}
+      />
+      <img
+        src={Bg}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover grayscale opacity-20 lg:opacity-10"
       />
     </section>
   );

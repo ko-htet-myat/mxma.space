@@ -2,7 +2,11 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
-export default function CustomCursor() {
+export default function CustomCursor({
+  startingPosition,
+}: {
+  startingPosition: { x: number; y: number };
+}) {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
 
@@ -13,7 +17,7 @@ export default function CustomCursor() {
     if (!dot || !ring) return;
 
     // 1. Center both elements on the pointer coordinates
-    gsap.set([dot, ring], { xPercent: -50, yPercent: -50 });
+    gsap.set([dot, ring], { ...startingPosition, xPercent: -50, yPercent: -50 });
 
     // 2. Create optimized quickTo setters for X and Y
     const xDot = gsap.quickTo(dot, "x", { duration: 0.1, ease: "power3.out" });
@@ -37,9 +41,9 @@ export default function CustomCursor() {
     };
 
     // 4. Scale effect on interactive elements
-    const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      const isInteractive = target.closest("a, button, [data-cursor-hover]");
+    const updateHover = (target: EventTarget | null) => {
+      const isInteractive =
+        target instanceof Element && target.closest("a, button, [data-cursor-hover]");
 
       gsap.to(ring, {
         scale: isInteractive ? 2 : 1,
@@ -52,7 +56,9 @@ export default function CustomCursor() {
         duration: 0.2,
       });
     };
+    const handleMouseOver = (event: MouseEvent) => updateHover(event.target);
 
+    updateHover(document.elementFromPoint(startingPosition.x, startingPosition.y));
     window.addEventListener("mousemove", handleMouseMove);
     window.addEventListener("mouseover", handleMouseOver);
 
@@ -65,7 +71,7 @@ export default function CustomCursor() {
 
   return (
     // Hidden on touch/mobile screens via `hidden lg:block`
-    <div className="pointer-events-none fixed inset-0 z-[70] hidden lg:block">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[70] hidden lg:block">
       {/* Inner Snappy Dot */}
       <div
         ref={dotRef}

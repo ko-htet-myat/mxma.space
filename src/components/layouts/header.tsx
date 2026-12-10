@@ -1,4 +1,3 @@
-import { NavigationMenu } from "@base-ui/react/navigation-menu";
 import { SectionLink } from "./section-link";
 import MobileMenu from "./mobile-menu";
 import { ScrollProgress } from "../ui/scroll-progress";
@@ -20,24 +19,20 @@ export default function Header() {
             P.
           </SectionLink>
         </h3>
-        <NavigationMenu.Root className={" hidden lg:block"}>
-          <NavigationMenu.List className="relative flex gap-5 border-y border-black/10">
-            {menus.map((data) => (
-              <NavigationMenu.Item
-                key={data.title}
-                className={
-                  " hover:text-black/90 py-3 px-5 border-x border-black/10 font-light uppercase"
-                }
-              >
-                <SectionLink section={data.section}>{data.title}</SectionLink>
-              </NavigationMenu.Item>
-            ))}
-          </NavigationMenu.List>
-        </NavigationMenu.Root>
+        <ul className="relative hidden gap-5 border-y border-black/10 lg:flex" role="list">
+          {menus.map(({ section, title }) => (
+            <li
+              key={section}
+              className="border-x border-black/10 px-5 py-3 font-light uppercase hover:text-black/90"
+            >
+              <SectionLink section={section}>{title}</SectionLink>
+            </li>
+          ))}
+        </ul>
         <MobileMenu />
       </div>
       <div className=" left-0 w-full absolute border-b border-black/10"></div>
-      <ScrollProgress className="top-0 z-50" />
+      <ScrollProgress />
     </nav>
   );
 }

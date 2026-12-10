@@ -1,7 +1,6 @@
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { TanStackDevtools } from "@tanstack/react-devtools";
-import { lazy, Suspense } from "react";
 
 import appCss from "../styles.css?url";
 import "lenis/dist/lenis.css";
@@ -10,11 +9,7 @@ import Header from "#/components/layouts/header";
 import { SmoothScroll } from "#/components/animations/smooth-scroll";
 import Footer from "#/components/layouts/footer";
 import { ScrollToTop } from "#/components/animations/scroll-to-top";
-import { useMediaQuery } from "#/lib/use-media-query";
-
-const CustomCursor = lazy(() => import("#/components/animations/custom-cursor"));
-const customCursorQuery =
-  "(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+import { PointerCursor } from "#/components/animations/pointer-cursor";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -43,19 +38,13 @@ export const Route = createRootRoute({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-  const showCustomCursor = useMediaQuery(customCursorQuery);
-
   return (
     <html lang="en">
       <head>
         <HeadContent />
       </head>
       <body>
-        {showCustomCursor && (
-          <Suspense fallback={null}>
-            <CustomCursor />
-          </Suspense>
-        )}
+        <PointerCursor />
         <SmoothScroll>
           <Header />
           {children}

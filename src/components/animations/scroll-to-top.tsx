@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence, useScroll } from "motion/react";
 import { ArrowUp } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useLenis } from "lenis/react";
@@ -7,18 +6,37 @@ import { reducedMotionQuery, useMediaQuery } from "#/lib/use-media-query";
 
 export function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
-  const { scrollYProgress } = useScroll();
   const lenis = useLenis();
   const reduceMotion = useMediaQuery(reducedMotionQuery);
 
   useEffect(() => {
-    const handleScroll = () => {
+    const root = document.documentElement;
+    let frame: number | undefined;
+
+    const update = () => {
+      frame = undefined;
+      const distance = root.scrollHeight - root.clientHeight;
+      const progress = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
+      root.style.setProperty("--page-scroll-progress", String(progress));
       setIsVisible(window.scrollY > 300);
     };
 
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const scheduleUpdate = () => {
+      frame ??= requestAnimationFrame(update);
+    };
+
+    update();
+    const observer = new ResizeObserver(scheduleUpdate);
+    observer.observe(document.body);
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      root.style.removeProperty("--page-scroll-progress");
+    };
   }, []);
 
   const scrollToTop = () => {
@@ -30,44 +48,33 @@ export function ScrollToTop() {
   };
 
   return (
-    <AnimatePresence>
-      {isVisible && (
-        <motion.button
-          initial={reduceMotion ? false : { opacity: 0, scale: 0.5, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={reduceMotion ? undefined : { opacity: 0, scale: 0.5, y: 20 }}
-          onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-40 flex items-center justify-center w-12 h-12 rounded-full bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-900 shadow-lg hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
-          aria-label="Scroll to top"
-        >
-          <svg
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
-            viewBox="0 0 48 48"
-          >
-            <circle
-              cx="24"
-              cy="24"
-              r="22"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="opacity-20"
-            />
-            <motion.circle
-              cx="24"
-              cy="24"
-              r="22"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              style={{ pathLength: scrollYProgress }}
-            />
-          </svg>
-          <HugeiconsIcon icon={ArrowUp} size={20} />
-        </motion.button>
-      )}
-    </AnimatePresence>
+    <button
+      type="button"
+      inert={!isVisible}
+      data-visible={isVisible}
+      onClick={scrollToTop}
+      className="invisible fixed right-6 bottom-6 z-40 flex size-12 translate-y-5 scale-50 items-center justify-center rounded-full bg-zinc-900 text-zinc-50 opacity-0 shadow-lg transition-[opacity,scale,translate,visibility,background-color] duration-200 hover:bg-zinc-800 data-[visible=true]:visible data-[visible=true]:translate-y-0 data-[visible=true]:scale-100 data-[visible=true]:opacity-100 motion-reduce:transition-none dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+      aria-label="Scroll to top"
+    >
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 size-full -rotate-90"
+        viewBox="0 0 48 48"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      >
+        <circle cx="24" cy="24" r="22" className="opacity-20" />
+        <circle
+          cx="24"
+          cy="24"
+          r="22"
+          pathLength="1"
+          strokeLinecap="round"
+          style={{ strokeDasharray: "var(--page-scroll-progress, 0) 1" }}
+        />
+      </svg>
+      <HugeiconsIcon icon={ArrowUp} size={20} />
+    </button>
   );
 }

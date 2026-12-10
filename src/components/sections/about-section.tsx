@@ -2,6 +2,7 @@ import MagneticText from "../animations/magnetic-text";
 import { Button } from "@base-ui/react";
 import SplitText from "#/components/SplitText";
 import ElectricBorder from "#/components/ElectricBorder";
+import Gift from "#/assets/cool/gift-box.png";
 
 export default function AboutSection() {
   return (
@@ -58,11 +59,13 @@ export default function AboutSection() {
               textAlign="initial"
             />
             <p className=" text-lg md:text-2xl font-extralight text-white/60">
-              I&apos;m Htet Myat Aung, a frontend developer based in Yangon, Myanmar. Over the past
-              4+ years, I have architected and shipped enterprise-grade interfaces, dynamic
-              dashboards, and bespoke platforms. I bridge the gap between Figma design intuition and
-              production-ready engineering, using modern React/Next.js architectures and agentic AI
-              development pipelines to deliver quality at speed.
+              I&apos;m Htet Myat Aung, a frontend developer based in Yangon,
+              Myanmar. Over the past 4+ years, I have architected and shipped
+              enterprise-grade interfaces, dynamic dashboards, and bespoke
+              platforms. I bridge the gap between Figma design intuition and
+              production-ready engineering, using modern React/Next.js
+              architectures and agentic AI development pipelines to deliver
+              quality at speed.
             </p>
 
             <div>
@@ -86,6 +89,14 @@ export default function AboutSection() {
                   Download CV
                 </Button>
               </ElectricBorder>
+
+              <div className="container relative">
+                <img
+                  src={Gift}
+                  alt="Gift"
+                  className=" absolute size-16 lg:size-28 grayscale-75 right-10 -rotate-12 -bottom-10 sm:-bottom-20"
+                />
+              </div>
 
               <div className=" left-0 w-full absolute border-b border-white/10"></div>
             </div>

@@ -5,27 +5,44 @@ import MagneticText from "../animations/magnetic-text";
 import { SparklesText } from "../ui/sparkles-text";
 import Crosshair from "#/components/Crosshair";
 import { useRef } from "react";
+import Hat from "#/assets/cool/christmas-hat.png";
 
 export default function HeroSection() {
   const containerRef = useRef<HTMLElement | null>(null);
   return (
-    <section ref={containerRef} id="home" className=" w-full bg-gray-50 relative">
+    <section
+      ref={containerRef}
+      id="home"
+      className=" w-full bg-gray-50 relative"
+    >
       <div className=" z-10 container min-h-[calc(100vh-80px)] text-black/90 flex flex-col border-x border-black/10">
         <div className=" grow grid place-items-center ">
           <div className="space-y-5 text-center">
             <p className=" target w-fit mx-auto"> 👋 Hi, I'm Htet Myat Aung</p>
             <div className=" left-0 w-full absolute border-b border-black/10"></div>
-            <h1 className=" uppercase text-5xl md:text-4xl lg:text-5xl  xl:text-7xl font-extrabold pt-5">
-              <SparklesText className="target" data-cursor-hover>
-                Frontend
-              </SparklesText>{" "}
-              <MagneticText className=" text-black/60 text-start" cursorText="Engineer">
+            <h1 className="pt-5 text-[clamp(1.75rem,11vw,3rem)] leading-none font-extrabold uppercase md:text-[clamp(2.25rem,4.7vw,4.5rem)]">
+              <span className="relative inline-block">
+                <SparklesText className="target" data-cursor-hover>
+                  Frontend
+                </SparklesText>
+                <img
+                  src={Hat}
+                  alt=""
+                  width={256}
+                  height={256}
+                  className="pointer-events-none absolute top-[-0.33em] left-[-0.42em] size-[0.8em] -rotate-45"
+                />
+              </span>{" "}
+              <span className="mt-5 block text-black/60 md:hidden">
+                Developer
+              </span>
+              <MagneticText
+                className="text-start text-black/60"
+                cursorText="Engineer"
+              >
                 Developer
               </MagneticText>
             </h1>
-            <p className=" text-black/60 md:hidden uppercase text-5xl md:text-4xl lg:text-5xl xl:text-7xl text-center font-extrabold">
-              Developer
-            </p>
             <div className=" left-0 w-full absolute border-b border-black/10"></div>
             <div className=" pt-5">
               {/* <Button
@@ -47,11 +64,17 @@ export default function HeroSection() {
               <Button
                 size={"lg"}
                 variant={"outline"}
-                className={" target py-6 border-b-0 backdrop-blur-md bg-white hover:bg-white"}
+                className={
+                  " target py-6 border-b-0 backdrop-blur-md bg-white hover:bg-white"
+                }
               >
                 <span className=" mx-2 text-base">Contact Me</span>
                 <span className={"size-8 bg-black/80 grid place-items-center"}>
-                  <HugeiconsIcon icon={ArrowRight01Icon} size={18} className=" text-gray-50" />
+                  <HugeiconsIcon
+                    icon={ArrowRight01Icon}
+                    size={18}
+                    className=" text-gray-50"
+                  />
                 </span>
               </Button>
               <div className=" left-0 w-full absolute border-b border-black/10"></div>

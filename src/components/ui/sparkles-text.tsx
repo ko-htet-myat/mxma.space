@@ -138,7 +138,7 @@ export const SparklesText: React.FC<SparklesTextProps> = ({
   }, [colors.first, colors.second, sparklesCount, prefersReducedMotion]);
 
   return (
-    <div
+    <span
       className={cn(" inline-block", className)}
       {...props}
       style={
@@ -154,6 +154,6 @@ export const SparklesText: React.FC<SparklesTextProps> = ({
         ))}
         <strong>{children}</strong>
       </span>
-    </div>
+    </span>
   );
 };

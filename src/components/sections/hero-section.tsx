@@ -6,7 +6,7 @@ import { SparklesText } from "../ui/sparkles-text";
 import Crosshair from "#/components/Crosshair";
 import { useRef } from "react";
 import Hat from "#/assets/cool/christmas-hat.png";
-import Bg from "#/assets/cool/cool-bg.jpg";
+import Bg from "#/assets/cool/winter.jpg";
 
 export default function HeroSection() {
   const containerRef = useRef<HTMLElement | null>(null);
@@ -34,11 +34,11 @@ export default function HeroSection() {
                   className="pointer-events-none absolute top-[-0.33em] left-[-0.42em] size-[0.8em] -rotate-45"
                 />
               </span>{" "}
-              <span className="mt-5 block text-black/60 md:hidden">
+              <span className="mt-5 block text-black/70 md:hidden">
                 Developer
               </span>
               <MagneticText
-                className="text-start text-black/60"
+                className="text-start text-black/70"
                 cursorText="Engineer"
               >
                 Developer
@@ -120,7 +120,7 @@ export default function HeroSection() {
         src={Bg}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover grayscale opacity-20 lg:opacity-10"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover grayscale opacity-25 lg:opacity-10"
       />
     </section>
   );

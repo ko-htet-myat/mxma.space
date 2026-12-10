@@ -2,8 +2,7 @@ import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 
-import appCss from "../styles.css?url";
-import "lenis/dist/lenis.css";
+import "../styles.css";
 import NotFound from "#/pages/not-found";
 import Header from "#/components/layouts/header";
 import { SmoothScroll } from "#/components/animations/smooth-scroll";
@@ -25,13 +24,7 @@ export const Route = createRootRoute({
         title: "Htet Myat Aung | Frontend Engineer",
       },
     ],
-    links: [
-      { rel: "icon", href: "/favicon.ico" },
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-    ],
+    links: [{ rel: "icon", href: "/favicon.ico" }],
   }),
   shellComponent: RootDocument,
   notFoundComponent: NotFound,

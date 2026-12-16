@@ -1,8 +1,8 @@
 import MagneticText from "../animations/magnetic-text";
-import { Button } from "@base-ui/react";
 import SplitText from "#/components/SplitText";
 import ElectricBorder from "#/components/ElectricBorder";
 import Gift from "#/assets/cool/gift-box.png";
+import cvUrl from "#/assets/cv/cv.pdf?url";
 
 export default function AboutSection() {
   return (
@@ -79,13 +79,15 @@ export default function AboutSection() {
                 className="w-fit"
                 glow={0}
               >
-                <Button
+                <a
+                  href={cvUrl}
+                  download="htet-myat-aung-cv.pdf"
                   className={
-                    " uppercase px-7 py-3 text-base text-white/60 hover:text-white/90  border-x border-white/10 active:translate-0.5 transition-all duration-500"
+                    " inline-block uppercase px-7 py-3 text-base text-white/60 hover:text-white/90  border-x border-white/10 active:translate-0.5 transition-all duration-500"
                   }
                 >
                   Download CV
-                </Button>
+                </a>
               </ElectricBorder>
 
               <div className="container relative">

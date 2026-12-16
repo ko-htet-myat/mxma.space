@@ -59,13 +59,11 @@ export default function AboutSection() {
               textAlign="initial"
             />
             <p className=" text-lg md:text-2xl font-extralight text-white/60">
-              I&apos;m Htet Myat Aung, a frontend developer based in Yangon,
-              Myanmar. Over the past 4+ years, I have architected and shipped
-              enterprise-grade interfaces, dynamic dashboards, and bespoke
-              platforms. I bridge the gap between Figma design intuition and
-              production-ready engineering, using modern React/Next.js
-              architectures and agentic AI development pipelines to deliver
-              quality at speed.
+              I&apos;m Htet Myat Aung, a frontend developer based in Yangon, Myanmar. Over the past
+              4+ years, I have architected and shipped enterprise-grade interfaces, dynamic
+              dashboards, and bespoke platforms. I bridge the gap between Figma design intuition and
+              production-ready engineering, using modern React/Next.js architectures and agentic AI
+              development pipelines to deliver quality at speed.
             </p>
 
             <div>

@@ -9,17 +9,11 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { SectionLink } from "./section-link";
+import { navigationLinks } from "./navigation";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const email = "htetmyataung232002@gmail.com";
-
-  const links = [
-    { name: "Home", section: "home" },
-    { name: "Projects", section: "projects" },
-    { name: "About", section: "about" },
-    { name: "Process", section: "process" },
-  ];
 
   const socials = [
     {
@@ -87,16 +81,18 @@ export default function Footer() {
               Navigation
             </h4>
             <ul className="flex flex-col gap-4">
-              {links.map((link) => (
-                <li key={link.name}>
-                  <SectionLink
-                    section={link.section}
-                    className="hover:text-zinc-50 transition-colors text-sm"
-                  >
-                    {link.name}
-                  </SectionLink>
-                </li>
-              ))}
+              {navigationLinks
+                .filter((link) => link.section !== "contact")
+                .map((link) => (
+                  <li key={link.section}>
+                    <SectionLink
+                      section={link.section}
+                      className="hover:text-zinc-50 transition-colors text-sm"
+                    >
+                      {link.title}
+                    </SectionLink>
+                  </li>
+                ))}
             </ul>
           </div>
 

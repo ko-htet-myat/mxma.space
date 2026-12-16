@@ -11,11 +11,7 @@ import Bg from "#/assets/cool/winter.jpg";
 export default function HeroSection() {
   const containerRef = useRef<HTMLElement | null>(null);
   return (
-    <section
-      ref={containerRef}
-      id="home"
-      className="relative isolate w-full bg-gray-50"
-    >
+    <section ref={containerRef} id="home" className="relative isolate w-full bg-gray-50">
       <div className="relative z-10 container min-h-[calc(100vh-80px)] text-black/90 flex flex-col border-x border-black/10">
         <div className=" grow grid place-items-center ">
           <div className="space-y-5 text-center">
@@ -34,13 +30,8 @@ export default function HeroSection() {
                   className="pointer-events-none absolute top-[-0.33em] left-[-0.42em] size-[0.8em] -rotate-45"
                 />
               </span>{" "}
-              <span className="mt-5 block text-black/70 md:hidden">
-                Developer
-              </span>
-              <MagneticText
-                className="text-start text-black/70"
-                cursorText="Engineer"
-              >
+              <span className="mt-5 block text-black/70 md:hidden">Developer</span>
+              <MagneticText className="text-start text-black/70" cursorText="Engineer">
                 Developer
               </MagneticText>
             </h1>
@@ -65,17 +56,11 @@ export default function HeroSection() {
               <Button
                 size={"lg"}
                 variant={"outline"}
-                className={
-                  " target py-6 border-b-0 backdrop-blur-md bg-white hover:bg-white"
-                }
+                className={" target py-6 border-b-0 backdrop-blur-md bg-white hover:bg-white"}
               >
                 <span className=" mx-2 text-base">Contact Me</span>
                 <span className={"size-8 bg-black/80 grid place-items-center"}>
-                  <HugeiconsIcon
-                    icon={ArrowRight01Icon}
-                    size={18}
-                    className=" text-gray-50"
-                  />
+                  <HugeiconsIcon icon={ArrowRight01Icon} size={18} className=" text-gray-50" />
                 </span>
               </Button>
               <div className=" left-0 w-full absolute border-b border-black/10"></div>

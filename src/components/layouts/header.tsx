@@ -1,13 +1,7 @@
 import { SectionLink } from "./section-link";
 import MobileMenu from "./mobile-menu";
 import { ScrollProgress } from "../ui/scroll-progress";
-
-const menus = [
-  { title: "Home", section: "home" },
-  { title: "About Me", section: "about" },
-  { title: "Works", section: "projects" },
-  { title: "Services", section: "services" },
-];
+import { navigationLinks } from "./navigation";
 
 export default function Header() {
   return (
@@ -20,7 +14,7 @@ export default function Header() {
           </SectionLink>
         </h3>
         <ul className="relative hidden gap-5 border-y border-black/10 lg:flex" role="list">
-          {menus.map(({ section, title }) => (
+          {navigationLinks.map(({ section, title }) => (
             <li
               key={section}
               className="border-x border-black/10 px-5 py-3 font-light uppercase hover:text-black/90"

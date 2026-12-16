@@ -1,15 +1,7 @@
 import type { RefObject } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { SectionLink } from "./section-link";
-
-const navLinks = [
-  { name: "Home", section: "home" },
-  { name: "Projects", section: "projects" },
-  { name: "Services", section: "services" },
-  { name: "About", section: "about" },
-  { name: "Process", section: "process" },
-  { name: "Contact", section: "contact" },
-];
+import { navigationLinks } from "./navigation";
 
 const socialLinks = [
   { name: "GitHub", href: "https://github.com/ko-htet-myat" },
@@ -44,9 +36,9 @@ export default function MobileMenuPanel({ open, setOpen, triggerRef }: MobileMen
               Explore
             </p>
             <ul>
-              {navLinks.map((link, index) => (
+              {navigationLinks.map((link, index) => (
                 <li
-                  key={link.name}
+                  key={link.section}
                   className="mobile-menu-item border-b border-black/15"
                   style={{ animationDelay: `${index * 45}ms` }}
                 >
@@ -58,7 +50,7 @@ export default function MobileMenuPanel({ open, setOpen, triggerRef }: MobileMen
                     <span className="w-5 self-center text-xs font-medium tracking-normal text-black/40">
                       0{index + 1}
                     </span>
-                    {link.name}
+                    {link.title}
                     <span
                       aria-hidden="true"
                       className="ml-auto text-xl font-normal text-black/35 transition-transform duration-200 group-hover:translate-x-1"

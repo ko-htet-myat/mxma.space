@@ -1,13 +1,17 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
 import { Button } from "../ui/button";
 import MagneticText from "../animations/magnetic-text";
 import { SparklesText } from "../ui/sparkles-text";
 import Crosshair from "#/components/Crosshair";
 import { SectionLink } from "#/components/layouts/section-link";
 import { useRef } from "react";
-import Hat from "#/assets/cool/christmas-hat.png";
-import Bg from "#/assets/cool/winter.jpg";
+import hat64 from "#/assets/cool/christmas-hat-64.webp";
+import hat128 from "#/assets/cool/christmas-hat-128.webp";
+import winter640 from "#/assets/cool/winter-640.webp";
+import winter960 from "#/assets/cool/winter-960.webp";
+import winter1440 from "#/assets/cool/winter-1440.webp";
+import winter1920 from "#/assets/cool/winter-1920.webp";
 
 export default function HeroSection() {
   const containerRef = useRef<HTMLElement | null>(null);
@@ -24,10 +28,12 @@ export default function HeroSection() {
                   Frontend
                 </SparklesText>
                 <img
-                  src={Hat}
+                  src={hat64}
+                  srcSet={`${hat64} 64w, ${hat128} 128w`}
+                  sizes="64px"
                   alt=""
-                  width={256}
-                  height={256}
+                  width={64}
+                  height={64}
                   className="pointer-events-none absolute top-[-0.33em] left-[-0.42em] size-[0.8em] -rotate-45"
                 />
               </span>{" "}
@@ -104,7 +110,13 @@ export default function HeroSection() {
         hideCursor={false}
       />
       <img
-        src={Bg}
+        src={winter960}
+        srcSet={`${winter640} 640w, ${winter960} 960w, ${winter1440} 1440w, ${winter1920} 1920w`}
+        sizes="(min-aspect-ratio: 96/133) 100vw, calc((100vh - 80px) * 96 / 133)"
+        width={1920}
+        height={2660}
+        fetchPriority="high"
+        loading="eager"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover grayscale opacity-25 lg:opacity-10"

@@ -107,6 +107,11 @@ const Crosshair = ({
   });
 
   useEffect(() => {
+    if (
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return undefined;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return undefined;
@@ -137,8 +142,10 @@ const Crosshair = ({
     let alive = true;
 
     let resizePending = false;
-    const applyResize = () => {
-      const rect = canvas.getBoundingClientRect();
+    let hitTestPending = false;
+    const pendingPulses: { x: number; y: number }[] = [];
+    let targetBox: DOMRect | null = null;
+    const applyResize = (rect: DOMRect) => {
       size.dpr = Math.min(window.devicePixelRatio || 1, 2);
       size.w = rect.width;
       size.h = rect.height;
@@ -276,10 +283,9 @@ const Crosshair = ({
         const { x, y, w, h, alpha } = state.lock;
         ctx.globalAlpha = alpha * s.opacity;
         brackets(x, y, w, h, 1);
-        if (s.showCoordinates && state.target) {
-          const box = state.target.getBoundingClientRect();
+        if (s.showCoordinates && targetBox) {
           tag(
-            `${Math.round(box.width)} × ${Math.round(box.height)}`,
+            `${Math.round(targetBox.width)} × ${Math.round(targetBox.height)}`,
             x + w / 2,
             y + h + 8,
             "center",
@@ -309,11 +315,31 @@ const Crosshair = ({
 
     const tick = (now: number) => {
       raf = 0;
+      if (!alive) return;
+      // Read layout once per frame, before resizing the canvas or drawing.
+      const rect = relative();
+      if (hitTestPending) {
+        hitTestPending = false;
+        retarget(document.elementFromPoint(state.clientX, state.clientY));
+      }
+      targetBox = state.target?.getBoundingClientRect() ?? null;
       if (resizePending) {
         resizePending = false;
-        applyResize();
+        applyResize(rect);
       }
-      if (!alive) return;
+      if (state.inside && !state.seen) {
+        state.seen = true;
+        state.x = state.tx;
+        state.y = state.ty;
+        state.lock.x = state.x - 10;
+        state.lock.y = state.y - 10;
+        state.lock.w = 20;
+        state.lock.h = 20;
+      }
+      for (const pulse of pendingPulses) {
+        state.pulses.push({ x: pulse.x - rect.left, y: pulse.y - rect.top, age: 0 });
+      }
+      pendingPulses.length = 0;
       const s = settingsRef.current;
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
@@ -321,7 +347,6 @@ const Crosshair = ({
         inkSource = s.color;
         ink = toRgb(ctx, s.color);
       }
-      const rect = relative();
       const follow =
         reduce || s.smoothing === 0 ? 1 : 1 - Math.exp(-dt / (0.008 + s.smoothing * 0.16));
       state.x += (state.tx - state.x) * follow;
@@ -333,8 +358,8 @@ const Crosshair = ({
       const lock = state.lock;
       const locked = s.targetEffect === "lock" && state.inside ? state.target : null;
       let goal: Box;
-      if (locked) {
-        const box = locked.getBoundingClientRect();
+      if (locked && targetBox) {
+        const box = targetBox;
         goal = {
           x: box.left - rect.left - 6,
           y: box.top - rect.top - 6,
@@ -404,16 +429,6 @@ const Crosshair = ({
     };
 
     const enter = () => {
-      if (!state.seen) {
-        state.seen = true;
-        relative();
-        state.x = state.tx;
-        state.y = state.ty;
-        state.lock.x = state.x - 10;
-        state.lock.y = state.y - 10;
-        state.lock.w = 20;
-        state.lock.h = 20;
-      }
       state.inside = true;
       setCursorHidden(settingsRef.current.hideCursor);
     };
@@ -437,8 +452,7 @@ const Crosshair = ({
     const onDown = (event: PointerEvent) => {
       onMove(event);
       if (!settingsRef.current.clickPulse || reduce) return;
-      relative();
-      state.pulses.push({ x: state.tx, y: state.ty, age: 0 });
+      pendingPulses.push({ x: event.clientX, y: event.clientY });
       wake();
     };
 
@@ -452,7 +466,7 @@ const Crosshair = ({
 
     const onScroll = () => {
       if (!state.inside) return;
-      retarget(document.elementFromPoint(state.clientX, state.clientY));
+      hitTestPending = true;
       wake();
     };
 

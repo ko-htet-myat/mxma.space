@@ -17,6 +17,32 @@ To build this application for production:
 pnpm build
 ```
 
+## Measuring performance
+
+Run Lighthouse against the production build, since the development server serves
+unminified dependencies, HMR, and developer tools:
+
+```bash
+vp run build
+vp run preview --port 3001
+```
+
+Audit `http://localhost:3001` in a clean browser session with extensions disabled.
+Use the same Lighthouse device and throttling settings when comparing results.
+After rebuilding, restart the preview server so it serves the new asset manifest.
+The preview checks production bundles locally; verify transfer compression again
+on the deployed Cloudflare site. Cloudflare negotiates Brotli/Gzip at the edge,
+so a localhost compression warning does not establish a deployment problem.
+
+The hero uses responsive WebP copies of `src/assets/cool/winter.jpg`, with widths
+of 640, 960, 1440, and 1920 pixels. Keep the original as the source when updating
+these images. Icon imports use the package's individual icon entry points to
+avoid downloading the entire icon barrel during development.
+
+The decorative hat and gift also use responsive WebP copies, including larger
+variants for high-DPI displays. Text remains server-rendered, while the shared
+GSAP text-animation module loads when a text block approaches the viewport.
+
 ## Styling
 
 This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.

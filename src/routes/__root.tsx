@@ -1,6 +1,6 @@
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
-import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import { TanStackDevtools } from "@tanstack/react-devtools";
+import { lazy, Suspense } from "react";
+import primaryFont from "@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-wght-normal.woff2?url";
 
 import "../styles.css";
 import NotFound from "#/pages/not-found";
@@ -9,6 +9,8 @@ import { SmoothScroll } from "#/components/animations/smooth-scroll";
 import Footer from "#/components/layouts/footer";
 import { ScrollToTop } from "#/components/animations/scroll-to-top";
 import { PointerCursor } from "#/components/animations/pointer-cursor";
+
+const Devtools = import.meta.env.DEV ? lazy(() => import("#/components/devtools")) : null;
 
 export const Route = createRootRoute({
   head: () => ({
@@ -24,7 +26,16 @@ export const Route = createRootRoute({
         title: "Htet Myat Aung | Frontend Engineer",
       },
     ],
-    links: [{ rel: "icon", href: "/favicon.ico" }],
+    links: [
+      { rel: "icon", href: "/favicon.ico" },
+      {
+        rel: "preload",
+        href: primaryFont,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+    ],
   }),
   shellComponent: RootDocument,
   notFoundComponent: NotFound,
@@ -44,17 +55,11 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           <Footer />
           <ScrollToTop />
         </SmoothScroll>
-        <TanStackDevtools
-          config={{
-            position: "bottom-right",
-          }}
-          plugins={[
-            {
-              name: "Tanstack Router",
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-          ]}
-        />
+        {Devtools && (
+          <Suspense fallback={null}>
+            <Devtools />
+          </Suspense>
+        )}
         <Scripts />
       </body>
     </html>

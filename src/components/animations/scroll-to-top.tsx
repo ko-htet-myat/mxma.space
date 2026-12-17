@@ -1,41 +1,54 @@
-import { useState, useEffect } from "react";
-import { ArrowUp } from "@hugeicons/core-free-icons";
+import { useState, useEffect, useRef } from "react";
+import ArrowUp from "@hugeicons/core-free-icons/ArrowUp01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useLenis } from "lenis/react";
 import { reducedMotionQuery, useMediaQuery } from "#/lib/use-media-query";
 
 export function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const lenis = useLenis();
   const reduceMotion = useMediaQuery(reducedMotionQuery);
 
   useEffect(() => {
     const root = document.documentElement;
+    const button = buttonRef.current;
     let frame: number | undefined;
+    let dimensionsDirty = true;
+    let distance = 0;
 
     const update = () => {
       frame = undefined;
-      const distance = root.scrollHeight - root.clientHeight;
-      const progress = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
-      root.style.setProperty("--page-scroll-progress", String(progress));
-      setIsVisible(window.scrollY > 300);
+      if (dimensionsDirty) {
+        distance = root.scrollHeight - root.clientHeight;
+        dimensionsDirty = false;
+      }
+      const scrollY = window.scrollY;
+      const progress = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
+      button?.style.setProperty("--page-scroll-progress", String(progress));
+      setIsVisible(scrollY > 300);
     };
 
     const scheduleUpdate = () => {
       frame ??= requestAnimationFrame(update);
     };
 
-    update();
-    const observer = new ResizeObserver(scheduleUpdate);
+    const invalidateDimensions = () => {
+      dimensionsDirty = true;
+      scheduleUpdate();
+    };
+
+    scheduleUpdate();
+    const observer = new ResizeObserver(invalidateDimensions);
     observer.observe(document.body);
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("resize", invalidateDimensions);
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("resize", invalidateDimensions);
       if (frame !== undefined) cancelAnimationFrame(frame);
-      root.style.removeProperty("--page-scroll-progress");
+      button?.style.removeProperty("--page-scroll-progress");
     };
   }, []);
 
@@ -49,6 +62,7 @@ export function ScrollToTop() {
 
   return (
     <button
+      ref={buttonRef}
       type="button"
       inert={!isVisible}
       data-visible={isVisible}

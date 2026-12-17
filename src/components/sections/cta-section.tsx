@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "@hugeicons/core-free-icons";
+import ArrowUpRight from "@hugeicons/core-free-icons/ArrowUpRight01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { motion } from "motion/react";
 import { SectionLink } from "#/components/layouts/section-link";

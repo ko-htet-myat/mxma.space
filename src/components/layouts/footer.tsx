@@ -1,12 +1,10 @@
-import {
-  Github,
-  Linkedin,
-  Mail,
-  ArrowUpRight,
-  Send,
-  MessageCircle,
-  Phone,
-} from "@hugeicons/core-free-icons";
+import Github from "@hugeicons/core-free-icons/GithubIcon";
+import Linkedin from "@hugeicons/core-free-icons/Linkedin01Icon";
+import Mail from "@hugeicons/core-free-icons/Mail01Icon";
+import ArrowUpRight from "@hugeicons/core-free-icons/ArrowUpRight01Icon";
+import Send from "@hugeicons/core-free-icons/MailSend01Icon";
+import MessageCircle from "@hugeicons/core-free-icons/BubbleChatIcon";
+import Phone from "@hugeicons/core-free-icons/SmartPhone01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { SectionLink } from "./section-link";
 import { navigationLinks } from "./navigation";

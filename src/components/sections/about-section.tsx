@@ -1,7 +1,8 @@
 import MagneticText from "../animations/magnetic-text";
 import SplitText from "#/components/SplitText";
 import ElectricBorder from "#/components/ElectricBorder";
-import Gift from "#/assets/cool/gift-box.png";
+import gift112 from "#/assets/cool/gift-box-112.webp";
+import gift224 from "#/assets/cool/gift-box-224.webp";
 import cvUrl from "#/assets/cv/cv.pdf?url";
 
 export default function AboutSection() {
@@ -92,7 +93,13 @@ export default function AboutSection() {
 
               <div className="container relative">
                 <img
-                  src={Gift}
+                  src={gift112}
+                  srcSet={`${gift112} 112w, ${gift224} 224w`}
+                  sizes="(min-width: 1024px) 112px, 64px"
+                  width={112}
+                  height={112}
+                  loading="lazy"
+                  decoding="async"
                   alt="Gift"
                   className=" absolute size-16 lg:size-28 grayscale-75 right-10 -rotate-12 -bottom-10 sm:-bottom-20"
                 />

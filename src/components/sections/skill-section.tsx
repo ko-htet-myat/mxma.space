@@ -10,7 +10,9 @@ import {
 } from "motion/react";
 import { GatewayOverhead } from "../ui/gateway-svg-illustration";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { CodeXmlIcon, GithubIcon, VisualStudioCodeIcon } from "@hugeicons/core-free-icons";
+import CodeXmlIcon from "@hugeicons/core-free-icons/CodeXmlIcon";
+import GithubIcon from "@hugeicons/core-free-icons/GithubIcon";
+import VisualStudioCodeIcon from "@hugeicons/core-free-icons/VisualStudioCodeIcon";
 import SplitText from "#/components/SplitText";
 import { reducedMotionQuery, useMediaQuery } from "#/lib/use-media-query";
 

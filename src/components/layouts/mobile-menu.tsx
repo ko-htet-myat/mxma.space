@@ -1,5 +1,6 @@
 import { lazy, Suspense, useRef, useState } from "react";
-import { Cancel01Icon, Menu11Icon } from "@hugeicons/core-free-icons";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import Menu11Icon from "@hugeicons/core-free-icons/Menu11Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 const MobileMenuPanel = lazy(() => import("./mobile-menu-panel"));

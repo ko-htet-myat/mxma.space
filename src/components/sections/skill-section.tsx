@@ -1,13 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-import {
-  cancelFrame,
-  frame,
-  motion,
-  useInView,
-  useMotionValue,
-  useTransform,
-  wrap,
-} from "motion/react";
+import { useEffect, useRef } from "react";
 import { GatewayOverhead } from "../ui/gateway-svg-illustration";
 import { HugeiconsIcon } from "@hugeicons/react";
 import CodeXmlIcon from "@hugeicons/core-free-icons/CodeXmlIcon";
@@ -23,52 +14,37 @@ interface RowProps {
 }
 
 function MarqueeRow({ items, direction = "left", speed = 40 }: RowProps) {
-  const [isRowHovered, setIsRowHovered] = useState(false);
-  const [sequenceWidth, setSequenceWidth] = useState(0);
   const rowRef = useRef<HTMLDivElement>(null);
   const sequenceRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(rowRef);
-  const baseX = useMotionValue(0);
-
-  const x = useTransform(baseX, (v) =>
-    sequenceWidth === 0 ? "0px" : `${wrap(-sequenceWidth, 0, v)}px`,
-  );
 
   useEffect(() => {
     const sequence = sequenceRef.current;
-    if (!sequence) return;
-
-    const measureWidth = () => {
-      setSequenceWidth(sequence.getBoundingClientRect().width);
-    };
-
-    measureWidth();
-    const observer = new ResizeObserver(measureWidth);
+    const row = rowRef.current;
+    if (!sequence || !row) return;
+    const observer = new ResizeObserver(([entry]) => {
+      const width = entry.borderBoxSize[0].inlineSize;
+      row.style.setProperty("--marquee-distance", `${width}px`);
+      row.style.setProperty("--marquee-duration", `${width / Math.max(1, speed)}s`);
+    });
     observer.observe(sequence);
-
-    return () => observer.disconnect();
-  }, [items]);
-
-  useEffect(() => {
-    if (!inView || isRowHovered) return;
-
-    const velocity = (direction === "left" ? -1 : 1) * speed;
-    const advance = ({ delta }: { delta: number }) => {
-      baseX.set(baseX.get() + velocity * (delta / 1000));
+    const visibility = new IntersectionObserver(([entry]) => {
+      row.dataset.running = String(entry.isIntersecting);
+    });
+    visibility.observe(row);
+    return () => {
+      observer.disconnect();
+      visibility.disconnect();
     };
-    frame.update(advance, true);
-    return () => cancelFrame(advance);
-  }, [baseX, direction, inView, isRowHovered, speed]);
+  }, [items, speed]);
 
   return (
     <div
       ref={rowRef}
       aria-hidden="true"
-      className="flex overflow-hidden whitespace-nowrap select-none py-7 motion-reduce:hidden"
-      onMouseEnter={() => setIsRowHovered(true)}
-      onMouseLeave={() => setIsRowHovered(false)}
+      className="skill-marquee flex overflow-hidden whitespace-nowrap select-none py-7 motion-reduce:hidden"
+      data-direction={direction}
     >
-      <motion.div className="flex w-max" style={{ x }}>
+      <div className="skill-marquee-track flex w-max">
         {Array.from({ length: 4 }, (_, copyIndex) => (
           <div
             className="flex shrink-0 gap-10 pr-10"
@@ -100,7 +76,7 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: RowProps) {
             ))}
           </div>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
-import primaryFont from "@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-wght-normal.woff2?url";
 
 import "../styles.css";
 import NotFound from "#/pages/not-found";
@@ -26,16 +25,7 @@ export const Route = createRootRoute({
         title: "Htet Myat Aung | Frontend Engineer",
       },
     ],
-    links: [
-      { rel: "icon", href: "/favicon.ico" },
-      {
-        rel: "preload",
-        href: primaryFont,
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
-    ],
+    links: [{ rel: "icon", href: "/favicon.ico" }],
   }),
   shellComponent: RootDocument,
   notFoundComponent: NotFound,

@@ -61,6 +61,7 @@ export default function HeroSection() {
               </Button> */}
               <div className=" left-0 w-full absolute border-b border-black/10"></div>
               <Button
+                nativeButton={false}
                 size={"lg"}
                 variant={"outline"}
                 className={" target py-6 border-b-0 backdrop-blur-md bg-white hover:bg-white"}

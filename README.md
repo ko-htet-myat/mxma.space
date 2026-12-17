@@ -29,6 +29,12 @@ vp run preview --port 3001
 
 Audit `http://localhost:3001` in a clean browser session with extensions disabled.
 Use the same Lighthouse device and throttling settings when comparing results.
+For a repeatable CLI run without adding a project dependency:
+
+```bash
+vp dlx lighthouse http://localhost:3001/ --only-categories=performance --chrome-flags="--headless --disable-gpu"
+```
+
 After rebuilding, restart the preview server so it serves the new asset manifest.
 The preview checks production bundles locally; verify transfer compression again
 on the deployed Cloudflare site. Cloudflare negotiates Brotli/Gzip at the edge,
@@ -42,6 +48,9 @@ avoid downloading the entire icon barrel during development.
 The decorative hat and gift also use responsive WebP copies, including larger
 variants for high-DPI displays. Text remains server-rendered, while the shared
 GSAP text-animation module loads when a text block approaches the viewport.
+The sparkles, section reveals, and skill marquee use CSS animations; offscreen
+sparkles and marquee animation pause. UI font declarations in `src/fonts.css`
+load Latin and Myanmar subsets and leave emoji and symbols to system fallbacks.
 
 ## Styling
 

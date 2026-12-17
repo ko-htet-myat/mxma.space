@@ -1,6 +1,6 @@
 import ArrowUpRight from "@hugeicons/core-free-icons/ArrowUpRight01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { motion } from "motion/react";
+import { Reveal } from "#/components/animations/reveal";
 import { SectionLink } from "#/components/layouts/section-link";
 
 export default function CTASection() {
@@ -8,13 +8,7 @@ export default function CTASection() {
     <section className="relative text-white/90 bg-black/90">
       <div className="container py-10 lg:py-14 2xl:py-20 border-x border-white/10">
         <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col"
-          >
+          <Reveal className="flex flex-col">
             <h2 className=" lg:border-x border-white/10 text-[12vw] sm:text-[10vw] md:text-[8rem] lg:text-[9rem] xl:text-[11rem] font-black uppercase tracking-tighter leading-none">
               HAVE A PROJECT?
             </h2>
@@ -42,7 +36,7 @@ export default function CTASection() {
                 LET'S TALK
               </h2>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>

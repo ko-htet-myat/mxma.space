@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { Reveal } from "#/components/animations/reveal";
 import SplitText from "#/components/SplitText";
 import CountUp from "#/components/CountUp";
 
@@ -61,12 +61,9 @@ export default function WorkExperience() {
         <div className=" py-5">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 sm:gap-8">
             {stats.map((stat, index) => (
-              <motion.div
+              <Reveal
                 key={stat.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                delay={index * 0.1}
                 className="flex items-center md:justify-start gap-4"
               >
                 <CountUp
@@ -89,7 +86,7 @@ export default function WorkExperience() {
                   {stat.label1 && <span className="text-white/90 ">{stat.label1}</span>}
                   <span className="whitespace-pre-line">{stat.label2}</span>
                 </div>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>

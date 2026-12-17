@@ -3,10 +3,6 @@
   "name": "vp-portfolio",
   "main": "@tanstack/react-start/server-entry",
   "compatibility_date": "2026-12-07",
-  "routes": [
-    { "pattern": "mxma.space", "custom_domain": true },
-    { "pattern": "www.mxma.space", "custom_domain": true },
-  ],
   "observability": {
     "enabled": true,
   },

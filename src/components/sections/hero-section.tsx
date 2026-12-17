@@ -4,6 +4,7 @@ import { Button } from "../ui/button";
 import MagneticText from "../animations/magnetic-text";
 import { SparklesText } from "../ui/sparkles-text";
 import Crosshair from "#/components/Crosshair";
+import { SectionLink } from "#/components/layouts/section-link";
 import { useRef } from "react";
 import Hat from "#/assets/cool/christmas-hat.png";
 import Bg from "#/assets/cool/winter.jpg";
@@ -57,6 +58,7 @@ export default function HeroSection() {
                 size={"lg"}
                 variant={"outline"}
                 className={" target py-6 border-b-0 backdrop-blur-md bg-white hover:bg-white"}
+                render={<SectionLink section="contact" />}
               >
                 <span className=" mx-2 text-base">Contact Me</span>
                 <span className={"size-8 bg-black/80 grid place-items-center"}>

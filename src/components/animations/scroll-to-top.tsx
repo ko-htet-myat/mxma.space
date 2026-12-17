@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import ArrowUp from "@hugeicons/core-free-icons/ArrowUp01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useLenis } from "lenis/react";
@@ -6,13 +6,11 @@ import { reducedMotionQuery, useMediaQuery } from "#/lib/use-media-query";
 
 export function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
-  const buttonRef = useRef<HTMLButtonElement>(null);
   const lenis = useLenis();
   const reduceMotion = useMediaQuery(reducedMotionQuery);
 
   useEffect(() => {
     const root = document.documentElement;
-    const button = buttonRef.current;
     let frame: number | undefined;
     let dimensionsDirty = true;
     let distance = 0;
@@ -25,7 +23,8 @@ export function ScrollToTop() {
       }
       const scrollY = window.scrollY;
       const progress = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
-      button?.style.setProperty("--page-scroll-progress", String(progress));
+      // Shared by the header bar and this button's progress ring.
+      root.style.setProperty("--page-scroll-progress", String(progress));
       setIsVisible(scrollY > 300);
     };
 
@@ -48,7 +47,7 @@ export function ScrollToTop() {
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", invalidateDimensions);
       if (frame !== undefined) cancelAnimationFrame(frame);
-      button?.style.removeProperty("--page-scroll-progress");
+      root.style.removeProperty("--page-scroll-progress");
     };
   }, []);
 
@@ -62,7 +61,6 @@ export function ScrollToTop() {
 
   return (
     <button
-      ref={buttonRef}
       type="button"
       inert={!isVisible}
       data-visible={isVisible}

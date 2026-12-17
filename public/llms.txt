@@ -4,23 +4,23 @@
 
 ## Portfolio
 
-- Home and selected work: https://mxma.space/
-- About: https://mxma.space/#about
-- Services: https://mxma.space/#services
-- All projects: https://mxma.space/projects
-- Working with Htet Myat Aung: https://mxma.space/#faq
+- [Home and selected work](https://mxma.space/): Frontend developer portfolio and selected projects.
+- [About](https://mxma.space/#about): Background and frontend development experience.
+- [Services](https://mxma.space/#services): Interface design, frontend development, technical SEO, and maintenance.
+- [All projects](https://mxma.space/projects): Project collection with technology stacks.
+- [Working with Htet Myat Aung](https://mxma.space/#faq): Answers about services, projects, and getting in touch.
 
 ## Project pages
 
-- E-commerce Platform for Local Artisans: https://mxma.space/projects/local-artisans-commerce
-- Core Insurance Management System: https://mxma.space/projects/insurance-management-system
-- Local Clinic CMS Website: https://mxma.space/projects/local-clinic-cms
-- Banking Portfolio Website: https://mxma.space/projects/banking-portfolio
-- Personal Portfolio Website: https://mxma.space/projects/personal-portfolio
-- Customer Care Dashboard: https://mxma.space/projects/customer-care
+- [E-commerce Platform for Local Artisans](https://mxma.space/projects/local-artisans-commerce): An artisan commerce interface built with Next.js, Tailwind CSS, and the Odoo API.
+- [Core Insurance Management System](https://mxma.space/projects/insurance-management-system): An insurance workflow interface built with React and Redux RTK.
+- [Local Clinic CMS Website](https://mxma.space/projects/local-clinic-cms): A clinic content platform built with Next.js and a REST API.
+- [Banking Portfolio Website](https://mxma.space/projects/banking-portfolio): A banking website using Pug, SCSS, Bootstrap, and WordPress.
+- [Personal Portfolio Website](https://mxma.space/projects/personal-portfolio): A portfolio built with TanStack Start, Tailwind CSS, and Cloudflare Workers.
+- [Customer Care Dashboard](https://mxma.space/projects/customer-care): A customer support interface built with React, TanStack Router, and Zustand.
 
 ## Profiles and contact
 
-- GitHub: https://github.com/ko-htet-myat
-- LinkedIn: https://linkedin.com/in/htet-myat-aung-hma
-- Email: mailto:htetmyataung232002@gmail.com
+- [GitHub](https://github.com/ko-htet-myat): Source code and developer profile.
+- [LinkedIn](https://linkedin.com/in/htet-myat-aung-hma): Professional profile.
+- [Email](mailto:htetmyataung232002@gmail.com): Project inquiries and contact.

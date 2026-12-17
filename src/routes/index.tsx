@@ -7,6 +7,7 @@ import ServiceSection from "#/components/sections/service-section";
 import SkillSection from "#/components/sections/skill-section";
 import WorkSection from "#/components/sections/work-section";
 import { createFileRoute } from "@tanstack/react-router";
+import FAQSection from "#/components/sections/faq-section";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -47,6 +48,15 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@graph": [
+            {
+              "@type": "ProfilePage",
+              "@id": "https://mxma.space/#webpage",
+              url: "https://mxma.space/",
+              name: "Htet Myat Aung | Frontend Developer in Yangon",
+              isPartOf: { "@id": "https://mxma.space/#website" },
+              mainEntity: { "@id": "https://mxma.space/#person" },
+              inLanguage: "en",
+            },
             {
               "@type": "Person",
               "@id": "https://mxma.space/#person",
@@ -90,6 +100,7 @@ function Home() {
       <SkillSection />
       <ServiceSection />
       <ProcessSection />
+      <FAQSection />
       <CTASection />
     </main>
   );

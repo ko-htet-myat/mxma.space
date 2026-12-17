@@ -1,5 +1,14 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { WORK_DATA } from "#/data/works";
+import {
+  absoluteUrl,
+  breadcrumbs,
+  identityGraph,
+  jsonLd,
+  pageHead,
+  PERSON_ID,
+  WEBSITE_ID,
+} from "#/lib/seo";
 
 export const Route = createFileRoute("/projects/$proId")({
   loader: ({ params }) => {
@@ -7,15 +16,58 @@ export const Route = createFileRoute("/projects/$proId")({
     if (!project) throw notFound();
     return project;
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      { title: `${loaderData?.title ?? "Project"} | Htet Myat Aung` },
-      {
-        name: "description",
-        content: loaderData?.content ?? "Project by Htet Myat Aung",
-      },
-    ],
-  }),
+  head: ({ loaderData: project }) => {
+    if (!project)
+      return {
+        meta: [
+          { title: "Project not found | Htet Myat Aung" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
+    const path = `/projects/${project.slug}`;
+    const url = absoluteUrl(path);
+    return {
+      ...pageHead({
+        title: `${project.title} | Htet Myat Aung`,
+        description: project.content,
+        path,
+        image: project.cover.full,
+        imageAlt: `${project.title} interface preview`,
+      }),
+      scripts: [
+        jsonLd([
+          ...identityGraph,
+          {
+            "@type": "WebPage",
+            "@id": `${url}#webpage`,
+            url,
+            name: project.title,
+            description: project.content,
+            isPartOf: { "@id": WEBSITE_ID },
+            mainEntity: { "@id": `${url}#project` },
+            inLanguage: "en",
+          },
+          {
+            "@type": "CreativeWork",
+            "@id": `${url}#project`,
+            url,
+            name: project.title,
+            description: project.content,
+            genre: project.category,
+            image: absoluteUrl(project.cover.full),
+            creator: { "@id": PERSON_ID },
+            keywords: project.techs.filter((tech) => tech !== "Others"),
+            mainEntityOfPage: { "@id": `${url}#webpage` },
+          },
+          breadcrumbs([
+            { name: "Home", path: "/" },
+            { name: "Projects", path: "/projects" },
+            { name: project.title, path },
+          ]),
+        ]),
+      ],
+    };
+  },
   component: ProjectDetailPage,
 });
 
@@ -40,7 +92,9 @@ function ProjectDetailPage() {
             Projects
           </Link>
           <span className="mx-2">/</span>
-          <span className="text-black/80">{project.category}</span>
+          <span aria-current="page" className="text-black/80">
+            {project.title}
+          </span>
         </nav>
         <div className=" left-0 w-full absolute border-b border-black/10"></div>
         <header className=" py-10">
@@ -89,9 +143,30 @@ function ProjectDetailPage() {
           />
         </div>
         <div className=" left-0 w-full absolute border-b border-black/10"></div>
-        <div className=" py-12">
-          <p className=" text-2xl font-light leading-snug md:text-4xl">{project.content}</p>
-        </div>
+        <section aria-labelledby="project-details" className="py-12">
+          <h2 id="project-details" className="text-xl font-bold uppercase">
+            Project details
+          </h2>
+          <dl className="mt-6 grid gap-6 sm:grid-cols-2">
+            <div>
+              <dt className="font-semibold">Project category</dt>
+              <dd className="mt-2 text-black/60">{project.category}</dd>
+            </div>
+            <div>
+              <dt className="font-semibold">Technologies and tools</dt>
+              <dd className="mt-2 leading-relaxed text-black/60">
+                {project.techs.filter((tech) => tech !== "Others").join(", ")}
+              </dd>
+            </div>
+          </dl>
+          <p className="mt-8 max-w-2xl leading-relaxed text-black/60">
+            Interested in a similar project?{" "}
+            <a href="mailto:htetmyataung232002@gmail.com" className="underline underline-offset-4">
+              Contact Htet Myat Aung
+            </a>{" "}
+            to discuss your requirements.
+          </p>
+        </section>
         <div className=" left-0 w-full absolute border-b border-black/10"></div>
         <div className="grid gap-6 py-10 sm:grid-cols-2 md:py-14">
           <Link

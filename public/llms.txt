@@ -7,7 +7,17 @@
 - Home and selected work: https://mxma.space/
 - About: https://mxma.space/#about
 - Services: https://mxma.space/#services
-- Projects: https://mxma.space/#projects
+- All projects: https://mxma.space/projects
+- Working with Htet Myat Aung: https://mxma.space/#faq
+
+## Project pages
+
+- E-commerce Platform for Local Artisans: https://mxma.space/projects/local-artisans-commerce
+- Core Insurance Management System: https://mxma.space/projects/insurance-management-system
+- Local Clinic CMS Website: https://mxma.space/projects/local-clinic-cms
+- Banking Portfolio Website: https://mxma.space/projects/banking-portfolio
+- Personal Portfolio Website: https://mxma.space/projects/personal-portfolio
+- Customer Care Dashboard: https://mxma.space/projects/customer-care
 
 ## Profiles and contact
 

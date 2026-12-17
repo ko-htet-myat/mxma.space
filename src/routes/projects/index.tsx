@@ -1,15 +1,50 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { WORK_DATA } from "#/data/works";
 import { ProjectCard } from "#/components/project-card";
+import {
+  absoluteUrl,
+  breadcrumbs,
+  identityGraph,
+  jsonLd,
+  pageHead,
+  PERSON_ID,
+  WEBSITE_ID,
+} from "#/lib/seo";
 
 export const Route = createFileRoute("/projects/")({
   head: () => ({
-    meta: [
-      { title: "Projects | Htet Myat Aung" },
-      {
-        name: "description",
-        content: "Explore selected web projects by Htet Myat Aung.",
-      },
+    ...pageHead({
+      title: "Frontend Development Projects | Htet Myat Aung",
+      description:
+        "Explore Htet Myat Aung’s frontend projects: e-commerce, insurance dashboards, a clinic CMS, and websites built with React, Next.js, and more.",
+      path: "/projects",
+    }),
+    scripts: [
+      jsonLd([
+        ...identityGraph,
+        {
+          "@type": "CollectionPage",
+          "@id": absoluteUrl("/projects#webpage"),
+          url: absoluteUrl("/projects"),
+          name: "Frontend Development Projects | Htet Myat Aung",
+          isPartOf: { "@id": WEBSITE_ID },
+          author: { "@id": PERSON_ID },
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: WORK_DATA.length,
+            itemListElement: WORK_DATA.map((project, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: project.title,
+              url: absoluteUrl(`/projects/${project.slug}`),
+            })),
+          },
+        },
+        breadcrumbs([
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/projects" },
+        ]),
+      ]),
     ],
   }),
   component: ProjectsPage,
@@ -31,13 +66,14 @@ function ProjectsPage() {
           <span className="text-black/80">Projects</span>
         </nav>
         <div className=" left-0 w-full absolute border-b border-black/10"></div>
-        <header className="grid gap-6 py-10 md:grid-cols-[2fr_1fr] md:items-end">
+        <header className="grid gap-6 py-10">
           <h1 className="text-4xl font-extrabold uppercase leading-[0.9] tracking-tight sm:text-5xl lg:text-6xl">
             Projects<span className="text-black/25">.</span>
           </h1>
-          <p className="max-w-sm text-base leading-relaxed text-black/60 md:justify-self-end">
-            A collection of digital products and websites built with clarity, usability, and
-            thoughtful detail.
+          <p className=" text-base leading-relaxed text-black/60 ">
+            Frontend projects by Htet Myat Aung, a developer in Yangon, Myanmar. Explore e-commerce,
+            insurance management, content platforms, and websites, with the technologies used for
+            each project.
           </p>
         </header>
         <div className="left-0 w-full absolute border-b border-black/10" />

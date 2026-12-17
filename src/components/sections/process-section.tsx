@@ -77,7 +77,7 @@ export default function ProcessSection() {
               textAlign="initial"
             />
           </div>
-          <p className=" text-base font-light leading-relaxed text-black/60 md:text-lg">
+          <p className=" text-base font-light leading-relaxed text-black/60 md:text-lg mt-1">
             A simple, repeatable process that keeps every decision focused on the people using the
             product and the goals behind it.
           </p>

@@ -41,8 +41,7 @@ export const WORK_DATA: Project[] = [
     slug: "local-artisans-commerce",
     category: "Commerce",
     title: "E-commerce Platform for Local Artisans",
-    content:
-      "An e-commerce experience for discovering local artisans and the work they create.",
+    content: "An e-commerce experience for discovering local artisans and the work they create.",
     cover: {
       thumbnail: artisansSmall,
       medium: artisansMedium,
@@ -56,8 +55,7 @@ export const WORK_DATA: Project[] = [
     slug: "insurance-management-system",
     category: "Dashboard",
     title: "Core Insurance Management System",
-    content:
-      "An interface for managing the moving parts of an insurance workflow in one place.",
+    content: "An interface for managing the moving parts of an insurance workflow in one place.",
     cover: {
       thumbnail: insuranceSmall,
       medium: insuranceMedium,
@@ -65,15 +63,7 @@ export const WORK_DATA: Project[] = [
       width: 1344,
       height: 896,
     },
-    techs: [
-      "React",
-      "React Router",
-      "Vite",
-      "Redux RTK",
-      "i18n",
-      "REST API",
-      "Others",
-    ],
+    techs: ["React", "React Router", "Vite", "Redux RTK", "i18n", "REST API", "Others"],
   },
   {
     slug: "local-clinic-cms",

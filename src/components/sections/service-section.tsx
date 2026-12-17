@@ -24,7 +24,7 @@ const items = [
     value: "seo",
     trigger: "SEO Optimization",
     content:
-      "Implementing best practices for search engine optimization, ensuring your website ranks higher in search results and attracts more organic traffic.",
+      "Technical SEO foundations including descriptive page metadata, canonical URLs, sitemaps, and structured data to help search engines discover and understand your website.",
   },
   {
     value: "setting",

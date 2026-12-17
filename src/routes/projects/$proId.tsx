@@ -58,6 +58,18 @@ function ProjectDetailPage() {
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-black/60 md:text-xl">
             {project.content}
           </p>
+          {project.techs.length > 0 && (
+            <ul aria-label="Technologies used" className="mt-6 flex flex-wrap gap-2">
+              {project.techs.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-full border border-black/15 px-3 py-1 text-xs tracking-wide text-black/70"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          )}
         </header>
         <div className=" left-0 w-full absolute border-b border-black/10"></div>
         <div className=" py-6 text-xs uppercase tracking-[0.2em] text-black/50">

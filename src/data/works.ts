@@ -25,6 +25,7 @@ export type Project = {
   title: string;
   content: string;
   cover: ProjectCover;
+  techs: string[];
 };
 
 const portfolioCover: ProjectCover = {
@@ -40,7 +41,8 @@ export const WORK_DATA: Project[] = [
     slug: "local-artisans-commerce",
     category: "Commerce",
     title: "E-commerce Platform for Local Artisans",
-    content: "An e-commerce experience for discovering local artisans and the work they create.",
+    content:
+      "An e-commerce experience for discovering local artisans and the work they create.",
     cover: {
       thumbnail: artisansSmall,
       medium: artisansMedium,
@@ -48,12 +50,14 @@ export const WORK_DATA: Project[] = [
       width: 1209,
       height: 730,
     },
+    techs: ["Next JS", "Tailwind CSS", "Odoo API", "Others"],
   },
   {
     slug: "insurance-management-system",
     category: "Dashboard",
     title: "Core Insurance Management System",
-    content: "An interface for managing the moving parts of an insurance workflow in one place.",
+    content:
+      "An interface for managing the moving parts of an insurance workflow in one place.",
     cover: {
       thumbnail: insuranceSmall,
       medium: insuranceMedium,
@@ -61,6 +65,15 @@ export const WORK_DATA: Project[] = [
       width: 1344,
       height: 896,
     },
+    techs: [
+      "React",
+      "React Router",
+      "Vite",
+      "Redux RTK",
+      "i18n",
+      "REST API",
+      "Others",
+    ],
   },
   {
     slug: "local-clinic-cms",
@@ -75,6 +88,7 @@ export const WORK_DATA: Project[] = [
       width: 826,
       height: 520,
     },
+    techs: ["Next JS", "REST API", "Others"],
   },
   {
     slug: "banking-portfolio",
@@ -83,6 +97,7 @@ export const WORK_DATA: Project[] = [
     content:
       "A portfolio website presenting banking products and information with a clear visual structure.",
     cover: portfolioCover,
+    techs: ["Pug JS", "SCSS", "Bootstrap", "WordPress", "Others"],
   },
   {
     slug: "personal-portfolio",
@@ -91,6 +106,16 @@ export const WORK_DATA: Project[] = [
     content:
       "A portfolio website presenting personal projects and information with a clear visual structure.",
     cover: portfolioCover,
+    techs: [
+      "Tanstack Start",
+      "Vite +",
+      "Tailwind CSS",
+      "Shadcn UI",
+      "Motion",
+      "Cloudflare Worker",
+      "SEO",
+      "GEO",
+    ],
   },
   {
     slug: "customer-care",
@@ -99,5 +124,15 @@ export const WORK_DATA: Project[] = [
     content:
       "A website for providing customer support and information with a clear visual structure.",
     cover: portfolioCover,
+    techs: [
+      "React",
+      "Tanstack Router",
+      "Vite",
+      "Tailwind CSS",
+      "Shadcn UI",
+      "Zustand",
+      "i18n",
+      "Others",
+    ],
   },
 ];
